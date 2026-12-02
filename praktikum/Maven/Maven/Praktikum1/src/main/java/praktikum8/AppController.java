@@ -31,7 +31,7 @@ public class AppController {
             return;
         }
 
-        if (user.equals("admin") && pass.equals("admin 123")) {
+        if (user.equals("admin") && pass.equals("admin123")) {
             percobaanGagal = 0;
             bukaDashboard();
         } else {
