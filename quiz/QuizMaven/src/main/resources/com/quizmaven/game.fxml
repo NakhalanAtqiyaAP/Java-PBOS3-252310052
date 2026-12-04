@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.Glow?>
+<?import javafx.scene.effect.Light.Distant?>
+<?import javafx.scene.effect.Lighting?>
+<?import javafx.scene.effect.Shadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #53A2C7;;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.quizmaven.GameController">
+   <children>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="209.0" layoutX="499.0" layoutY="91.0" stroke="BLACK" strokeType="INSIDE" width="78.0" />
+      <Text fill="WHITE" layoutX="281.0" layoutY="293.0" stroke="BLACK" strokeType="OUTSIDE" strokeWidth="0.0" text="Player">
+         <effect>
+            <Glow level="1.0" />
+         </effect>
+      </Text>
+      <Text fill="WHITE" layoutX="269.0" layoutY="76.0" stroke="BLACK" strokeType="OUTSIDE" strokeWidth="0.0" text="Computer">
+         <effect>
+            <Glow level="1.0" />
+         </effect>
+      </Text>
+      <Button layoutX="145.0" layoutY="322.0" mnemonicParsing="false" onMouseClicked="#handleButtonBatu" text="Batu" />
+      <Button layoutX="266.0" layoutY="322.0" mnemonicParsing="false" onMouseClicked="#handleButtonGunting" text="Gunting" />
+      <Button layoutX="399.0" layoutY="322.0" mnemonicParsing="false" onMouseClicked="#handleButtonKertas" text="Kertas" />
+      <Label fx:id="handleInputPlayer" alignment="CENTER" layoutX="237.0" layoutY="222.0" prefHeight="18.0" prefWidth="125.0" text="---">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label fx:id="handleInputCom" alignment="CENTER" layoutX="238.0" layoutY="86.0" prefHeight="18.0" prefWidth="125.0" text="---">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label fx:id="handleResultGame" alignment="CENTER" layoutX="165.0" layoutY="146.0" lineSpacing="6.0" prefHeight="65.0" prefWidth="272.0" text="Player Wins!" textAlignment="CENTER" textOverrun="WORD_ELLIPSIS" wrapText="true">
+         <font>
+            <Font size="46.0" />
+         </font>
+         <effect>
+            <Lighting diffuseConstant="2.0" specularConstant="0.74" specularExponent="32.09" surfaceScale="2.2">
+               <bumpInput>
+                  <Shadow />
+               </bumpInput>
+               <light>
+                  <Light.Distant />
+               </light>
+            </Lighting>
+         </effect>
+      </Label>
+      <Label layoutX="499.0" layoutY="194.0" prefHeight="56.0" prefWidth="118.0" rotate="90.0" text="SKOR" textOverrun="CLIP" AnchorPane.bottomAnchor="150.0" AnchorPane.leftAnchor="499.0" AnchorPane.rightAnchor="-17.0" AnchorPane.topAnchor="194.0">
+         <font>
+            <Font size="19.0" />
+         </font>
+      </Label>
+      <Label fx:id="handleSkorPlayer" layoutX="518.0" layoutY="248.0" text="0" />
+      <Label fx:id="handleSkorCom" layoutX="518.0" layoutY="112.0" text="0" />
+   </children>
+</AnchorPane>
