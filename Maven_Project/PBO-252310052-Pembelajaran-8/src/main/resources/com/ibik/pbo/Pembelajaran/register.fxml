@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ScrollPane?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ibik.pbo.Pembelajaran.RegisterController">
+    <content>
+        <VBox alignment="CENTER" spacing="14.0">
+            <padding>
+                <Insets top="20.0" right="26.0" bottom="20.0" left="26.0"/>
+            </padding>
+            <fx:define>
+                <ToggleGroup fx:id="genderGroup"/>
+            </fx:define>
+            <GridPane hgap="14.0" vgap="12.0" alignment="CENTER">
+                <Label text="Fullname" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="fullnameField" promptText="Febry D F" prefWidth="230.0"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Email" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="emailField" promptText="nama@contoh.com" prefWidth="230.0"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Phone" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="phoneField" promptText="0813232323" prefWidth="230.0"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Password" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="passwordField" promptText="Password" prefWidth="230.0"
+                               GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Confirm Password" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="confirmPasswordField" promptText="Confirm Password" prefWidth="230.0"
+                               GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="Gender" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <HBox spacing="20.0" GridPane.rowIndex="5" GridPane.columnIndex="1">
+                    <RadioButton fx:id="femaleRadio" text="Female" toggleGroup="$genderGroup"/>
+                    <RadioButton fx:id="maleRadio" text="Male" toggleGroup="$genderGroup"/>
+                </HBox>
+                <Label text="Citizenship" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="citizenshipBox" prefWidth="230.0"
+                          GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                <HBox spacing="12.0" alignment="CENTER_RIGHT" GridPane.rowIndex="7" GridPane.columnIndex="1">
+                    <Button text="Cancel" onAction="#cancel"/>
+                    <Button text="Submit" defaultButton="true" onAction="#register"/>
+                </HBox>
+            </GridPane>
+            <Label text="copyright IBIK @ 2022" style="-fx-font-size: 11px;"/>
+        </VBox>
+    </content>
+</ScrollPane>
