@@ -157,6 +157,14 @@ public class Latihan08 extends Application {
         txtPhone.setPromptText("0813232323");
         txtPhone.setPrefWidth(210);
 
+        TextField txtPassword = new TextField();
+        txtPassword.setPromptText("Password");
+        txtPassword.setPrefWidth(210);
+
+        TextField txtConfirmPassword = new TextField();
+        txtConfirmPassword.setPromptText("Confirm Password");
+        txtConfirmPassword.setPrefWidth(210);
+
         ToggleGroup groupGender = new ToggleGroup();
         RadioButton rbFemale = new RadioButton("Female");
         RadioButton rbMale = new RadioButton("Male");
@@ -179,16 +187,22 @@ public class Latihan08 extends Application {
         grid.add(txtEmail, 1, 1);
         grid.add(new Label("Phone"), 0, 2);
         grid.add(txtPhone, 1, 2);
-        grid.add(new Label("Gender"), 0, 3);
-        grid.add(boxGender, 1, 3);
-        grid.add(new Label("Citizenship"), 0, 4);
-        grid.add(cmbCitizenship, 1, 4);
-        grid.add(btnSubmit, 1, 5);
+        grid.add(new Label("Password"), 0, 3);
+        grid.add(txtPassword, 1, 3);
+        grid.add(new Label("Confirm Password"), 0, 4);
+        grid.add(txtConfirmPassword, 1, 4);
+        grid.add(new Label("Gender"), 0, 5);
+        grid.add(boxGender, 1, 5);
+        grid.add(new Label("Citizenship"), 0, 6);
+        grid.add(cmbCitizenship, 1, 6);
+        grid.add(btnSubmit, 1, 7);
 
         btnSubmit.setOnAction(e -> {
             String fullname = txtFullname.getText().trim();
             String email = txtEmail.getText().trim();
             String phone = txtPhone.getText().trim();
+            String password = txtPassword.getText().trim();
+            String confirmPassword = txtConfirmPassword.getText().trim();
             String gender = rbFemale.isSelected() ? "Female" : "Male";
             String citizenship = cmbCitizenship.getValue();
 
@@ -203,6 +217,8 @@ public class Latihan08 extends Application {
                     + "Fullname: " + fullname + "\n"
                     + "Email: " + email + "\n"
                     + "Phone: " + phone + "\n"
+                    + "Password: " + password + "\n"
+                    + "Confirm Password: " + confirmPassword + "\n"
                     + "Gender: " + gender + "\n"
                     + "Citizenship: " + citizenship;
 
