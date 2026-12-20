@@ -13,198 +13,213 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="560.0" prefWidth="960.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.simafars.controller.DashboardController">
+<HBox minHeight="560.0" minWidth="960.0" prefHeight="620.0" prefWidth="1024.0"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.simafars.controller.DashboardController">
    <children>
-      <VBox alignment="CENTER" onDragDetected="#handleMenuPengajuan" prefHeight="468.0" prefWidth="221.0" spacing="12.0" style="-fx-background-color: #164857;" HBox.hgrow="ALWAYS">
+      <VBox alignment="CENTER" minWidth="220.0" prefWidth="230.0" maxWidth="240.0" spacing="10.0"
+            style="-fx-background-color: #164857;">
+         <padding>
+            <Insets bottom="16.0" left="14.0" right="14.0" top="16.0" />
+         </padding>
          <children>
-            <ImageView fitHeight="69.0" fitWidth="114.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="69.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../../../../../../../../../../Downloads/logo.png" />
+                  <Image url="@../images/logo.png" />
                </image>
             </ImageView>
-            <Line endX="100.0" startX="-100.0" stroke="WHITE" />
-            <Region prefHeight="62.0" prefWidth="212.0" VBox.vgrow="ALWAYS" />
-            <Button alignment="CENTER" contentDisplay="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMenuDashboard" prefHeight="42.0" style="-fx-background-color: #0e7490; -fx-background-radius: 6px;" text="Dashboard" textFill="WHITE" wrapText="true" VBox.vgrow="ALWAYS">
+            <Line endX="90.0" startX="-90.0" stroke="WHITE" opacity="0.5" />
+            <Region minHeight="12.0" prefHeight="16.0" />
+            <Button fx:id="btnMenuDashboard" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuDashboard" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Dashboard" textFill="WHITE">
                <font>
-                  <Font name="System Bold" size="14.0" />
-               </font>
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
-            </Button>
-            <Button alignment="CENTER" contentDisplay="CENTER" layoutX="20.0" layoutY="126.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMenuPengajuan" prefHeight="42.0" style="-fx-background-color: #0e7490; -fx-background-radius: 6px;" text="Pengajuan Perawatan" textFill="WHITE" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="14.0" />
+                  <Font name="System Bold" size="13.0" />
                </font>
             </Button>
-            <Button alignment="CENTER" contentDisplay="CENTER" layoutX="20.0" layoutY="168.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMenuResiko" prefHeight="42.0" style="-fx-background-color: #0e7490; -fx-background-radius: 6px;" text="Persiapan Resiko" textFill="WHITE" wrapText="true">
+            <Button fx:id="btnMenuPengajuan" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuPengajuan" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Pengajuan Perawatan" textFill="WHITE" wrapText="true">
                <font>
-                  <Font name="System Bold" size="14.0" />
+                  <Font name="System Bold" size="13.0" />
                </font>
             </Button>
-            <Button alignment="CENTER" contentDisplay="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMenuAsset" prefHeight="42.0" style="-fx-background-color: #0e7490; -fx-background-radius: 6px;" text="Kelola Asset" textFill="WHITE" wrapText="true" VBox.vgrow="ALWAYS">
+            <Button fx:id="btnMenuResiko" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuResiko" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Persiapan Resiko" textFill="WHITE" wrapText="true">
                <font>
-                  <Font name="System Bold" size="14.0" />
+                  <Font name="System Bold" size="13.0" />
                </font>
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
             </Button>
-            <Button alignment="CENTER" contentDisplay="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMenuRuangan" prefHeight="42.0" style="-fx-background-color: #0e7490; -fx-background-radius: 6px;" text="Kelola Ruang" textFill="WHITE" wrapText="true" VBox.vgrow="ALWAYS">
+            <Button fx:id="btnMenuAsset" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuAsset" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Kelola Asset" textFill="WHITE">
                <font>
-                  <Font name="System Bold" size="14.0" />
+                  <Font name="System Bold" size="13.0" />
                </font>
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
             </Button>
-            <Button alignment="CENTER" contentDisplay="CENTER" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMenuPerawat" prefHeight="42.0" style="-fx-background-color: #0e7490; -fx-background-radius: 6px;" text="Kelola Perawat" textFill="WHITE" wrapText="true" VBox.vgrow="ALWAYS">
+            <Button fx:id="btnMenuRuangan" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuRuangan" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Kelola Ruang" textFill="WHITE">
                <font>
-                  <Font name="System Bold" size="14.0" />
+                  <Font name="System Bold" size="13.0" />
                </font>
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
             </Button>
-            <Button alignment="CENTER" contentDisplay="CENTER" layoutX="20.0" layoutY="252.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMenuPengguna" prefHeight="42.0" style="-fx-background-color: #0e7490; -fx-background-radius: 6px;" text="Kelola Pengguna" textFill="WHITE" wrapText="true" VBox.vgrow="ALWAYS">
+            <Button fx:id="btnMenuPerawat" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuPerawat" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Kelola Perawatan" textFill="WHITE">
                <font>
-                  <Font name="System Bold" size="14.0" />
+                  <Font name="System Bold" size="13.0" />
                </font>
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
             </Button>
-            <Button alignment="CENTER" contentDisplay="CENTER" layoutX="20.0" layoutY="294.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#HandleMenuLaporan" prefHeight="42.0" style="-fx-background-color: #0e7490; -fx-background-radius: 6px;" text="Laporan" textFill="WHITE" wrapText="true" VBox.vgrow="ALWAYS">
+            <Button fx:id="btnMenuPengguna" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuPengguna" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Kelola Pengguna" textFill="WHITE">
                <font>
-                  <Font name="System Bold" size="14.0" />
+                  <Font name="System Bold" size="13.0" />
                </font>
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
             </Button>
-            <Region prefHeight="479.0" prefWidth="212.0" VBox.vgrow="ALWAYS" />
-            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" prefHeight="42.0" style="-fx-background-color: #ef4444; -fx-background-radius: 6px;" text="Logout" textFill="WHITE">
+            <Button fx:id="btnMenuLaporan" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuLaporan" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Laporan" textFill="WHITE">
                <font>
-                  <Font name="System Bold" size="14.0" />
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Button>
+            <Region VBox.vgrow="ALWAYS" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleLogout" prefHeight="40.0"
+                    style="-fx-background-color: #ef4444; -fx-background-radius: 6px;"
+                    text="Logout" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
                </font>
             </Button>
          </children>
-         <padding>
-            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-         </padding>
       </VBox>
-      <VBox prefHeight="560.0" prefWidth="748.0" spacing="20.0" HBox.hgrow="ALWAYS">
+      <VBox spacing="20.0" style="-fx-background-color: #f8fafc;" HBox.hgrow="ALWAYS">
+         <padding>
+            <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+         </padding>
          <children>
-            <VBox>
+            <HBox alignment="CENTER_LEFT">
                <children>
-                  <HBox prefHeight="100.0" prefWidth="200.0">
+                  <Label fx:id="lblTitle" text="Dashboard">
+                     <font>
+                        <Font name="System Bold" size="24.0" />
+                     </font>
+                  </Label>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblUserInfo" text="User - Admin" textFill="#475569">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox spacing="16.0">
+               <children>
+                  <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS"
+                        style="-fx-background-color: #ffffff; -fx-background-radius: 10px; -fx-border-color: #e2e8f0; -fx-border-radius: 10px;">
+                     <padding>
+                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                     </padding>
                      <children>
-                        <Label prefHeight="7.0" prefWidth="224.0" text="Dashboard">
+                        <Label text="Total Asset" textFill="#64748b">
                            <font>
-                              <Font name="System Bold" size="25.0" />
+                              <Font name="System Bold" size="14.0" />
                            </font>
                         </Label>
-                        <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-                        <Label fx:id="lblUserInfo" text="User - Admin">
-                           <HBox.margin>
-                              <Insets />
-                           </HBox.margin>
+                        <Label fx:id="lblTotalAsset" text="0" textFill="#0f172a">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font>
                         </Label>
                      </children>
-                  </HBox>
-                  <HBox prefHeight="100.0" prefWidth="322.0" spacing="16.0">
+                  </VBox>
+                  <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS"
+                        style="-fx-background-color: #ffffff; -fx-background-radius: 10px; -fx-border-color: #e2e8f0; -fx-border-radius: 10px;">
+                     <padding>
+                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                     </padding>
                      <children>
-                        <VBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="144.0" spacing="4.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10px; -fx-border-color: #e2e8f0; -fx-border-radius: 10px;" HBox.hgrow="ALWAYS">
-                           <padding>
-                              <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
-                           </padding>
-                           <children>
-                              <Label text="Total Asset" textFill="#64748b">
-                                 <font>
-                                    <Font name="System Bold" size="16.0" />
-                                 </font>
-                              </Label>
-                              <Label fx:id="lblTotalAsset" alignment="CENTER" prefHeight="18.0" prefWidth="94.0" text="123" textAlignment="CENTER" textFill="#64748b">
-                                 <font>
-                                    <Font size="24.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                        </VBox>
-                        <VBox alignment="CENTER" layoutX="601.0" layoutY="10.0" prefHeight="100.0" prefWidth="175.0" spacing="4.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10px; -fx-border-color: #e2e8f0; -fx-border-color: 10px;" HBox.hgrow="ALWAYS">
-                           <padding>
-                              <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
-                           </padding>
-                           <children>
-                              <Label text="Total Ruangan" textFill="#64748b">
-                                 <font>
-                                    <Font name="System Bold" size="16.0" />
-                                 </font>
-                              </Label>
-                              <Label fx:id="lblTotalRuangan" alignment="CENTER" prefHeight="18.0" prefWidth="94.0" text="123" textAlignment="CENTER" textFill="#64748b">
-                                 <font>
-                                    <Font size="24.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                        </VBox>
-                        <VBox alignment="CENTER" layoutX="601.0" layoutY="10.0" prefHeight="100.0" prefWidth="163.0" spacing="4.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10px; -fx-border-color: #e2e8f0; -fx-border-color: 10px;" HBox.hgrow="ALWAYS">
-                           <padding>
-                              <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
-                           </padding>
-                           <children>
-                              <Label alignment="CENTER" prefHeight="25.0" prefWidth="139.0" text="Total Pengajuan" textAlignment="CENTER" textFill="#64748b">
-                                 <font>
-                                    <Font name="System Bold" size="16.0" />
-                                 </font>
-                              </Label>
-                              <Label fx:id="lblTotalPengajuan" alignment="CENTER" prefHeight="35.0" prefWidth="96.0" text="123" textAlignment="CENTER" textFill="#64748b">
-                                 <font>
-                                    <Font size="24.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                        </VBox>
-                        <VBox alignment="CENTER" layoutX="369.0" layoutY="10.0" prefHeight="100.0" prefWidth="180.0" spacing="4.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10px; -fx-border-color: #e2e8f0; -fx-border-color: 10px;" HBox.hgrow="ALWAYS">
-                           <padding>
-                              <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
-                           </padding>
-                           <children>
-                              <Label text="Total Pengguna" textFill="#64748b">
-                                 <font>
-                                    <Font name="System Bold" size="16.0" />
-                                 </font>
-                              </Label>
-                              <Label fx:id="lblTotalUser" alignment="CENTER" prefHeight="18.0" prefWidth="94.0" text="123" textAlignment="CENTER" textFill="#64748b">
-                                 <font>
-                                    <Font size="24.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                        </VBox>
+                        <Label text="Total Ruangan" textFill="#64748b">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="lblTotalRuangan" text="0" textFill="#0f172a">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font>
+                        </Label>
                      </children>
-                  </HBox>
+                  </VBox>
+                  <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS"
+                        style="-fx-background-color: #ffffff; -fx-background-radius: 10px; -fx-border-color: #e2e8f0; -fx-border-radius: 10px;">
+                     <padding>
+                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                     </padding>
+                     <children>
+                        <Label text="Total Pengajuan" textFill="#64748b">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="lblTotalPengajuan" text="0" textFill="#0f172a">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS"
+                        style="-fx-background-color: #ffffff; -fx-background-radius: 10px; -fx-border-color: #e2e8f0; -fx-border-radius: 10px;">
+                     <padding>
+                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                     </padding>
+                     <children>
+                        <Label text="Total Pengguna" textFill="#64748b">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="lblTotalUser" text="0" textFill="#0f172a">
+                           <font>
+                              <Font name="System Bold" size="24.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
                </children>
-            </VBox>
-            <VBox prefHeight="200.0" prefWidth="100.0" spacing="12.0" VBox.vgrow="ALWAYS">
+            </HBox>
+            <VBox spacing="12.0" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: #ffffff; -fx-background-radius: 10px; -fx-border-color: #e2e8f0; -fx-border-radius: 10px;">
                <padding>
                   <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                </padding>
                <children>
-                  <Label text="Daftar Pengajuan Baru">
+                  <Label text="Daftar Pengajuan Baru" textFill="#0f172a">
                      <font>
                         <Font name="System Bold" size="16.0" />
                      </font>
                   </Label>
-                  <TableView fx:id="tblPengajuan" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
-                    <columns>
-                      <TableColumn fx:id="coId" prefWidth="62.0" text="ID" />
-                      <TableColumn fx:id="coAsset" prefWidth="129.0" text="Asset" />
-                        <TableColumn fx:id="coTeknisi" prefWidth="108.0" text="Teknisi" />
-                        <TableColumn fx:id="coStatus" prefWidth="112.0" text="Status" />
-                        <TableColumn fx:id="coTanggal" prefWidth="247.0" text="Tanggal" />
-                    </columns>
+                  <TableView fx:id="tblPengajuan" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="coId" prefWidth="80.0" text="ID" />
+                        <TableColumn fx:id="coAsset" prefWidth="180.0" text="Asset" />
+                        <TableColumn fx:id="coTeknisi" prefWidth="150.0" text="Teknisi" />
+                        <TableColumn fx:id="coStatus" prefWidth="130.0" text="Status" />
+                        <TableColumn fx:id="coTanggal" prefWidth="140.0" text="Tanggal" />
+                     </columns>
                      <columnResizePolicy>
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                      </columnResizePolicy>
@@ -212,9 +227,6 @@
                </children>
             </VBox>
          </children>
-         <padding>
-            <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
-         </padding>
       </VBox>
    </children>
 </HBox>
