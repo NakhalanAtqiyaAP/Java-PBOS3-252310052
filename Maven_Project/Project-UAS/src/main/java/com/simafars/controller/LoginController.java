@@ -39,7 +39,6 @@ public class LoginController {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Login Berhasil");
             alert.setHeaderText("Selamat datang, " + username);
-            alert.setContentText("Peran terdeteksi: " + role + "\n(Tahap berikutnya akan diarahkan ke dasbor " + role + ")");
             alert.showAndWait();
         } else {
             lblError.setText("Username atau password salah.");
