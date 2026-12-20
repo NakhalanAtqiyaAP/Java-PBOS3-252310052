@@ -115,7 +115,7 @@
                   </HBox>
                   <HBox prefHeight="100.0" prefWidth="322.0" spacing="16.0">
                      <children>
-                        <VBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="144.0" spacing="4.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10px; -fx-border-color: #e2e8f0; -fx-border-color: 10px;" HBox.hgrow="ALWAYS">
+                        <VBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="144.0" spacing="4.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10px; -fx-border-color: #e2e8f0; -fx-border-radius: 10px;" HBox.hgrow="ALWAYS">
                            <padding>
                               <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                            </padding>
