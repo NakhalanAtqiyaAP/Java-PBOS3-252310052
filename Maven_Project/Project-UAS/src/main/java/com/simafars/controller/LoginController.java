@@ -2,7 +2,9 @@ package com.simafars.controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
 public class LoginController {
@@ -11,14 +13,52 @@ public class LoginController {
     private Label lblError;
 
     @FXML
-    private TextField txtPassword;
+    private PasswordField txtPassword;
 
     @FXML
     private TextField txtUsername;
 
     @FXML
-    void handleLogin(ActionEvent event) {
-
+    public void initialize() {
+        lblError.setText("");
     }
 
+    @FXML
+    void handleLogin(ActionEvent event) {
+        String username = txtUsername.getText().trim();
+        String password = txtPassword.getText();
+
+        if (username.isEmpty() || password.isEmpty()) {
+            lblError.setText("Username dan password wajib diisi.");
+            return;
+        }
+
+        String role = cekKredensialSementara(username, password);
+        if (role != null) {
+            lblError.setText("");
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Login Berhasil");
+            alert.setHeaderText("Selamat datang, " + username);
+            alert.setContentText("Peran terdeteksi: " + role + "\n(Tahap berikutnya akan diarahkan ke dasbor " + role + ")");
+            alert.showAndWait();
+        } else {
+            lblError.setText("Username atau password salah.");
+        }
+    }
+
+    private String cekKredensialSementara(String username, String password) {
+        if (username.equalsIgnoreCase("admin") && password.equals("admin123")) {
+            return "Admin";
+        }
+        if (username.equalsIgnoreCase("stafrs") && password.equals("staf123")) {
+            return "StafRS";
+        }
+        if (username.equalsIgnoreCase("teknisi") && password.equals("tek123")) {
+            return "Teknisi";
+        }
+        if (username.equalsIgnoreCase("manajemen") && password.equals("man123")) {
+            return "Manajemen";
+        }
+        return null;
+    }
 }
