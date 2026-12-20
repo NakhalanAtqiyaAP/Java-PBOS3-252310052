@@ -14,7 +14,7 @@ public class MainApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         primaryStage = stage;
-        setRoot("LoginView", "SIM-AFARS - Login");
+        setRoot("LoginPage", "SIM-AFARS - Login");
         primaryStage.show();
     }
 
