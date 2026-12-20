@@ -1,5 +1,7 @@
 package com.simafars.controller;
 
+import com.simafars.MainApp;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -24,7 +26,7 @@ public class LoginController {
     }
 
     @FXML
-    void handleLogin(ActionEvent event) {
+    void handleLogin(ActionEvent event) throws Exception {
         String username = txtUsername.getText().trim();
         String password = txtPassword.getText();
 
@@ -40,6 +42,9 @@ public class LoginController {
             alert.setTitle("Login Berhasil");
             alert.setHeaderText("Selamat datang, " + username);
             alert.showAndWait();
+            DashboardController.currentUser = username;
+            DashboardController.currentRole = role;
+            MainApp.setRoot("Dashboard", "SIM-AFARS - " + role);
         } else {
             lblError.setText("Username atau password salah.");
         }
@@ -47,16 +52,16 @@ public class LoginController {
 
     private String cekKredensialSementara(String username, String password) {
         if (username.equalsIgnoreCase("admin") && password.equals("admin123")) {
-            return "Admin";
+            return "Administrator";
         }
         if (username.equalsIgnoreCase("stafrs") && password.equals("staf123")) {
-            return "StafRS";
+            return "Perawat";
         }
         if (username.equalsIgnoreCase("teknisi") && password.equals("tek123")) {
             return "Teknisi";
         }
         if (username.equalsIgnoreCase("manajemen") && password.equals("man123")) {
-            return "Manajemen";
+            return "Administrator";
         }
         return null;
     }
