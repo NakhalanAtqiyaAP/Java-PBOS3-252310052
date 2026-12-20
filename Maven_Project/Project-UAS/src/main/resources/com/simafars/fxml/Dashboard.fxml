@@ -25,7 +25,7 @@
          <children>
             <ImageView fitHeight="69.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../images/logo.png" />
+                  <Image url="@../img/logo.png" />
                </image>
             </ImageView>
             <Line endX="90.0" startX="-90.0" stroke="WHITE" opacity="0.5" />
