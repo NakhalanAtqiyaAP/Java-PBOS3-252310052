@@ -33,10 +33,10 @@ public class SidebarController {
         setActiveMenu(btnMenuDashboard);
     }
 
-    private void loadPage(String namaFxml) {
+    private void loadPage(String fileName) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/com/simafars/fxml/" + namaFxml + ".fxml")
+                getClass().getResource("/com/simafars/fxml/" + fileName + ".fxml")
             );
             Parent view = loader.load();
             contentArea.getChildren().setAll(view);
@@ -116,7 +116,7 @@ public class SidebarController {
         setActiveMenu(btnMenuResiko);
         showInfo("Persiapan Resiko");
     }
-
+@FXML
   void handleMenuAsset(ActionEvent event) {
     loadPage("AssetPage");
     setActiveMenu(btnMenuAsset);
