@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<HBox minHeight="560.0" minWidth="960.0" prefHeight="620.0" prefWidth="1024.0"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.simafars.controller.DashboardController">
+   <children>
+      <VBox alignment="CENTER" minWidth="220.0" prefWidth="230.0" maxWidth="240.0" spacing="10.0"
+            style="-fx-background-color: #164857;">
+         <padding>
+            <Insets bottom="16.0" left="14.0" right="14.0" top="16.0" />
+         </padding>
+         <children>
+            <ImageView fitHeight="69.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../img/logo.png" />
+               </image>
+            </ImageView>
+            <Line endX="90.0" startX="-90.0" stroke="WHITE" opacity="0.5" />
+            <Region minHeight="12.0" prefHeight="16.0" />
+            <Button fx:id="btnMenuDashboard" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuDashboard" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Dashboard" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnMenuPengajuan" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuPengajuan" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Pengajuan Perawatan" textFill="WHITE" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnMenuResiko" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuResiko" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Persiapan Resiko" textFill="WHITE" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnMenuAsset" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuAsset" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Kelola Asset" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnMenuRuangan" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuRuangan" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Kelola Ruang" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnMenuPerawat" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuPerawat" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Kelola Perawatan" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnMenuPengguna" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuPengguna" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Kelola Pengguna" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnMenuLaporan" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleMenuLaporan" prefHeight="40.0"
+                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
+                    text="Laporan" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Button>
+            <Region VBox.vgrow="ALWAYS" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    onAction="#handleLogout" prefHeight="40.0"
+                    style="-fx-background-color: #ef4444; -fx-background-radius: 6px;"
+                    text="Logout" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Button>
+         </children>
+      </VBox>
+      <StackPane fx:id="contentArea" style="-fx-background-color: #f8fafc;" HBox.hgrow="ALWAYS" />
+   </children>
+</HBox>
