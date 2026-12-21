@@ -1,5 +1,157 @@
 package com.simafars.controller;
 
+import com.simafars.MainApp;
+import java.io.IOException;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.layout.StackPane;
+
 public class SidebarController {
-    
+
+    public static String currentUsername = "admin";
+    public static String currentRole = "Admin";
+
+    @FXML private StackPane contentArea;
+
+    @FXML private Button btnMenuDashboard;
+    @FXML private Button btnMenuPengajuan;
+    @FXML private Button btnMenuResiko;
+    @FXML private Button btnMenuAsset;
+    @FXML private Button btnMenuRuangan;
+    @FXML private Button btnMenuPerawat;
+    @FXML private Button btnMenuPengguna;
+    @FXML private Button btnMenuLaporan;
+
+    @FXML
+    public void initialize() {
+        roleAcsess(currentRole);
+        loadPage("DashboardHome");
+        setActiveMenu(btnMenuDashboard);
+    }
+
+    private void loadPage(String namaFxml) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/com/simafars/fxml/" + namaFxml + ".fxml")
+            );
+            Parent view = loader.load();
+            contentArea.getChildren().setAll(view);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void roleAcsess(String role) {
+        visibilitySet(btnMenuPengajuan, false);
+        visibilitySet(btnMenuResiko, false);
+        visibilitySet(btnMenuAsset, false);
+        visibilitySet(btnMenuRuangan, false);
+        visibilitySet(btnMenuPerawat, false);
+        visibilitySet(btnMenuPengguna, false);
+        visibilitySet(btnMenuLaporan, false);
+
+        switch (role) {
+            case "Admin":
+                visibilitySet(btnMenuPengajuan, true);
+                visibilitySet(btnMenuResiko, true);
+                visibilitySet(btnMenuAsset, true);
+                visibilitySet(btnMenuRuangan, true);
+                visibilitySet(btnMenuPerawat, true);
+                visibilitySet(btnMenuPengguna, true);
+                visibilitySet(btnMenuLaporan, true);
+                break;
+            case "StafRS":
+                visibilitySet(btnMenuPengajuan, true);
+                break;
+            case "Teknisi":
+                visibilitySet(btnMenuPengajuan, true);
+                visibilitySet(btnMenuPerawat, true);
+                break;
+            case "Manajemen":
+                visibilitySet(btnMenuLaporan, true);
+                break;
+        }
+    }
+
+    private void visibilitySet(Button btn, boolean show) {
+        btn.setVisible(show);
+        btn.setManaged(show);
+    }
+
+    private void setActiveMenu(Button activeButton) {
+        Button[] allButtons = {
+            btnMenuDashboard, btnMenuPengajuan, btnMenuResiko,
+            btnMenuAsset, btnMenuRuangan, btnMenuPerawat,
+            btnMenuPengguna, btnMenuLaporan
+        };
+        for (Button btn : allButtons) {
+            btn.setStyle("-fx-background-color: transparent; -fx-background-radius: 6px;");
+        }
+        activeButton.setStyle("-fx-background-color: #0e7490; -fx-background-radius: 6px;");
+    }
+
+    @FXML
+    void handleLogout(ActionEvent event) throws IOException {
+        MainApp.setRoot("LoginPage", "SIM-AFARS - Login");
+    }
+
+    @FXML
+    void handleMenuDashboard(ActionEvent event) {
+        loadPage("DashboardHome");
+        setActiveMenu(btnMenuDashboard);
+    }
+
+    @FXML
+    void handleMenuPengajuan(ActionEvent event) {
+        setActiveMenu(btnMenuPengajuan);
+        showInfo("Pengajuan Perawatan");
+    }
+
+    @FXML
+    void handleMenuResiko(ActionEvent event) {
+        setActiveMenu(btnMenuResiko);
+        showInfo("Persiapan Resiko");
+    }
+
+    @FXML
+    void handleMenuAsset(ActionEvent event) {
+        setActiveMenu(btnMenuAsset);
+        showInfo("Kelola Asset");
+    }
+
+    @FXML
+    void handleMenuRuangan(ActionEvent event) {
+        setActiveMenu(btnMenuRuangan);
+        showInfo("Kelola Ruang");
+    }
+
+    @FXML
+    void handleMenuPerawat(ActionEvent event) {
+        setActiveMenu(btnMenuPerawat);
+        showInfo("Kelola Perawatan");
+    }
+
+    @FXML
+    void handleMenuPengguna(ActionEvent event) {
+        setActiveMenu(btnMenuPengguna);
+        showInfo("Kelola Pengguna");
+    }
+
+    @FXML
+    void handleMenuLaporan(ActionEvent event) {
+        setActiveMenu(btnMenuLaporan);
+        showInfo("Laporan");
+    }
+
+    private void showInfo(String menu) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Menu " + menu);
+        alert.setHeaderText(menu);
+        alert.setContentText("Halaman " + menu + " akan dimuat ke contentArea di tahap berikutnya.");
+        alert.showAndWait();
+    }
 }

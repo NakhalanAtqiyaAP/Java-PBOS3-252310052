@@ -42,8 +42,8 @@ public class LoginController {
             alert.setTitle("Login Berhasil");
             alert.setHeaderText("Selamat datang, " + username);
             alert.showAndWait();
-            DashboardController.currentUser = username;
-            DashboardController.currentRole = role;
+            SidebarController.currentUsername = username;
+            SidebarController.currentRole = role;
             MainApp.setRoot("Dashboard", "SIM-AFARS - " + role);
         } else {
             lblError.setText("Username atau password salah.");

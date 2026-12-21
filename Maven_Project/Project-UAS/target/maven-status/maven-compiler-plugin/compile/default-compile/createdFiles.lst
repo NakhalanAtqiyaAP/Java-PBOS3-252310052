@@ -3,3 +3,4 @@ com/simafars/controller/LoginController.class
 com/simafars/controller/DashboardController$PengajuanRow.class
 com/simafars/Launcher.class
 com/simafars/MainApp.class
+com/simafars/controller/SidebarController.class
