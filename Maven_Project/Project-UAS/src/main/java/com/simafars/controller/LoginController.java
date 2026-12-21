@@ -44,7 +44,7 @@ public class LoginController {
             alert.showAndWait();
             SidebarController.currentUsername = username;
             SidebarController.currentRole = role;
-            MainApp.setRoot("Dashboard", "SIM-AFARS - " + role);
+            MainApp.setRoot("DashboardPage", "SIM-AFARS - " + role);
         } else {
             lblError.setText("Username atau password salah.");
         }
