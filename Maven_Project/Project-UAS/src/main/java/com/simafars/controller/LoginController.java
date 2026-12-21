@@ -52,7 +52,7 @@ public class LoginController {
 
     private String cekKredensialSementara(String username, String password) {
         if (username.equalsIgnoreCase("admin") && password.equals("admin123")) {
-            return "Administrator";
+            return "Admin";
         }
         if (username.equalsIgnoreCase("stafrs") && password.equals("staf123")) {
             return "Perawat";
@@ -61,7 +61,7 @@ public class LoginController {
             return "Teknisi";
         }
         if (username.equalsIgnoreCase("manajemen") && password.equals("man123")) {
-            return "Administrator";
+            return "Manajemen";
         }
         return null;
     }
