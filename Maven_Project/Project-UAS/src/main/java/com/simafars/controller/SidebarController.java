@@ -55,7 +55,7 @@ public class SidebarController {
         visibilitySet(btnMenuLaporan, false);
 
         switch (role) {
-            case "Admin":
+            case "Administrator":
                 visibilitySet(btnMenuPengajuan, true);
                 visibilitySet(btnMenuResiko, true);
                 visibilitySet(btnMenuAsset, true);
