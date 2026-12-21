@@ -29,7 +29,7 @@ public class SidebarController {
     @FXML
     public void initialize() {
         roleAcsess(currentRole);
-        loadPage("DashboardHome");
+        loadPage("DashboardPage");
         setActiveMenu(btnMenuDashboard);
     }
 
@@ -101,7 +101,7 @@ public class SidebarController {
 
     @FXML
     void handleMenuDashboard(ActionEvent event) {
-        loadPage("DashboardHome");
+        loadPage("DashboardPage");
         setActiveMenu(btnMenuDashboard);
     }
 
