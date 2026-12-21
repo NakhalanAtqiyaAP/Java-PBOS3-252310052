@@ -117,11 +117,10 @@ public class SidebarController {
         showInfo("Persiapan Resiko");
     }
 
-    @FXML
-    void handleMenuAsset(ActionEvent event) {
-        setActiveMenu(btnMenuAsset);
-        showInfo("Kelola Asset");
-    }
+  void handleMenuAsset(ActionEvent event) {
+    loadPage("AssetPage");
+    setActiveMenu(btnMenuAsset);
+}
 
     @FXML
     void handleMenuRuangan(ActionEvent event) {
