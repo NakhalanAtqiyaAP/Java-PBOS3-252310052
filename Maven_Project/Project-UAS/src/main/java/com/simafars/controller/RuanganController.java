@@ -71,6 +71,7 @@ public class RuanganController {
         setupColumn();
         loadData();
         setupFilter();
+        setupRowClick();
 
         if (canManage) {
             setupActionColumn();
