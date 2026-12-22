@@ -1,6 +1,9 @@
 package com.simafars.controller;
 
 import java.util.Optional;
+
+import com.simafars.controller.RuanganController.RuanganRow;
+
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -22,6 +25,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.control.TableRow;
 
 public class UserController {
 
@@ -61,6 +65,7 @@ public class UserController {
         setupColumn();
         loadData();
         setupFilter();
+        setupRowClick();
 
         if (isAdmin) {
             setupActionColumn();
@@ -73,6 +78,18 @@ public class UserController {
         colRole.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getRole()));
         colStatus.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getStatus()));
     }
+
+    private void setupRowClick() {
+    tblUser.setRowFactory(tv -> {
+        TableRow<UserRow> row = new TableRow<>();
+        row.setOnMouseClicked(event -> {
+            if (!row.isEmpty() && event.getClickCount() == 2) {
+                showDetailModal(row.getItem());
+            }
+        });
+        return row;
+    });
+}
 
     private void loadData() {
         masterData.addAll(
@@ -111,6 +128,26 @@ public class UserController {
             return matchSearch && matchRole;
         });
     }
+
+    private void showDetailModal(UserRow user) {
+    Dialog<Void> dialog = new Dialog<>();
+    dialog.setTitle("Detail user - " + user.getId());
+    dialog.setHeaderText(user.getUsername());
+    dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+
+    GridPane grid = new GridPane();
+    grid.setHgap(16);
+    grid.setVgap(10);
+    grid.setPadding(new Insets(20, 24, 12, 24));
+
+    int rowIndex = 0;
+    grid.addRow(rowIndex++, new Label("ID user:"), new Label(user.getId()));
+    grid.addRow(rowIndex++, new Label("Username:"), new Label(user.getUsername()));
+    grid.addRow(rowIndex++, new Label("Status:"), new Label(user.getStatus()));
+    
+    dialog.getDialogPane().setContent(grid);
+    dialog.showAndWait();
+}
 
     private void setupActionColumn() {
         colAksi.setCellFactory(param -> new TableCell<>() {
