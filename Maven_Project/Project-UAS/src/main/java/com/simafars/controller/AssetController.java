@@ -1,6 +1,9 @@
 package com.simafars.controller;
 
 import java.util.Optional;
+
+import com.simafars.controller.RuanganController.RuanganRow;
+
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -22,7 +25,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-
+import javafx.scene.control.TableRow;
 public class AssetController {
 
     @FXML private Button btnAddAsset;
@@ -72,6 +75,7 @@ public class AssetController {
         setupColumn();
         loadData();
         setupFilter();
+        setupRowClick();
 
         if (isAdmin) {
             setupActionColumn();
@@ -87,6 +91,41 @@ public class AssetController {
         colKritikalitas.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getKritikalitas()));
         colStatus.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getStatus()));
     }
+
+
+    private void setupRowClick() {
+    tblAsset.setRowFactory(tv -> {
+        TableRow<AssetRow> row = new TableRow<>();
+        row.setOnMouseClicked(event -> {
+            if (!row.isEmpty() && event.getClickCount() == 2) {
+                showDetailModal(row.getItem());
+            }
+        });
+        return row;
+    });
+}
+    private void showDetailModal(AssetRow asset) {
+    Dialog<Void> dialog = new Dialog<>();
+    dialog.setTitle("Detail Asset - " + asset.getId());
+    dialog.setHeaderText(asset.getNamaAsset());
+    dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+
+    GridPane grid = new GridPane();
+    grid.setHgap(16);
+    grid.setVgap(10);
+    grid.setPadding(new Insets(20, 24, 12, 24));
+
+    int rowIndex = 0;
+    grid.addRow(rowIndex++, new Label("ID Asset:"), new Label(asset.getId()));
+    grid.addRow(rowIndex++, new Label("Nama Asset:"), new Label(asset.getNamaAsset()));
+    grid.addRow(rowIndex++, new Label("Kategori:"), new Label(asset.getKategori()));
+    grid.addRow(rowIndex++, new Label("Ruangan:"), new Label(asset.getRuangan()));
+    grid.addRow(rowIndex++, new Label("Kondisi:"), new Label(asset.getKondisi()));
+     grid.addRow(rowIndex++, new Label("Kritikalitas:"), new Label(asset.getKritikalitas()));
+    grid.addRow(rowIndex++, new Label("Status:"), new Label(asset.getStatus()));
+    dialog.getDialogPane().setContent(grid);
+    dialog.showAndWait();
+}
 
     private void loadData() {
         masterData.addAll(

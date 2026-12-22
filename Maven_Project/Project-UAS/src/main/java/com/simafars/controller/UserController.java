@@ -143,8 +143,8 @@ public class UserController {
     int rowIndex = 0;
     grid.addRow(rowIndex++, new Label("ID user:"), new Label(user.getId()));
     grid.addRow(rowIndex++, new Label("Username:"), new Label(user.getUsername()));
+    grid.addRow(rowIndex++, new Label("Role:"), new Label(user.getRole()));
     grid.addRow(rowIndex++, new Label("Status:"), new Label(user.getStatus()));
-    
     dialog.getDialogPane().setContent(grid);
     dialog.showAndWait();
 }
