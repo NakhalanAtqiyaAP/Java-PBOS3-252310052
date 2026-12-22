@@ -65,6 +65,7 @@ public class RuanganController {
         btnAddRuangan.setVisible(canManage);
         btnAddRuangan.setManaged(canManage);
         colAksi.setVisible(canManage);
+        colAksesUser.setVisible(canManage);
 
         setupColumn();
         loadData();
@@ -72,6 +73,7 @@ public class RuanganController {
 
         if (canManage) {
             setupActionColumn();
+
         }
     }
 
