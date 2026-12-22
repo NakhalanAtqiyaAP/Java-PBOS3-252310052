@@ -23,6 +23,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.control.TableRow;
 
 public class RuanganController {
 
@@ -86,6 +87,18 @@ public class RuanganController {
         colAksesUser.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getAksesUser()));
         colStatus.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getStatus()));
     }
+
+    private void setupRowClick() {
+    tblRuangan.setRowFactory(tv -> {
+        TableRow<RuanganRow> row = new TableRow<>();
+        row.setOnMouseClicked(event -> {
+            if (!row.isEmpty() && event.getClickCount() == 2) {
+                showDetailModal(row.getItem());
+            }
+        });
+        return row;
+    });
+}
 
     private void loadData() {
         masterData.addAll(
@@ -159,7 +172,37 @@ public class RuanganController {
             return matchSearch && matchStatus && matchLokasi;
         });
     }
+     private void showDetailModal(RuanganRow ruangan) {
+    Dialog<Void> dialog = new Dialog<>();
+    dialog.setTitle("Detail Ruangan - " + ruangan.getId());
+    dialog.setHeaderText(ruangan.getNamaRuangan());
+    dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
 
+    GridPane grid = new GridPane();
+    grid.setHgap(16);
+    grid.setVgap(10);
+    grid.setPadding(new Insets(20, 24, 12, 24));
+
+    int rowIndex = 0;
+    grid.addRow(rowIndex++, new Label("ID Ruangan:"), new Label(ruangan.getId()));
+    grid.addRow(rowIndex++, new Label("Nama Ruangan:"), new Label(ruangan.getNamaRuangan()));
+    grid.addRow(rowIndex++, new Label("Lokasi:"), new Label(ruangan.getLokasi()));
+    grid.addRow(rowIndex++, new Label("Fungsi:"), new Label(ruangan.getFungsi()));
+
+    Label lblAsset = new Label(ruangan.getAsset());
+    lblAsset.setWrapText(true);
+    lblAsset.setMaxWidth(280);
+    grid.addRow(rowIndex++, new Label("Asset Terhubung:"), lblAsset);
+
+    if (canManage) {
+        grid.addRow(rowIndex++, new Label("Diarahkan Ke:"), new Label(ruangan.getAksesUser()));
+    }
+
+    grid.addRow(rowIndex++, new Label("Status:"), new Label(ruangan.getStatus()));
+
+    dialog.getDialogPane().setContent(grid);
+    dialog.showAndWait();
+}
     private void setupActionColumn() {
         colAksi.setCellFactory(param -> new TableCell<>() {
             private final Button btnEdit = new Button("Edit");
