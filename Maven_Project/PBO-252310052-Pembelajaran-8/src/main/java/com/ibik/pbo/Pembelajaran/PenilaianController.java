@@ -11,6 +11,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.ButtonType;
+import java.util.Optional;
 
 public class PenilaianController {
     @FXML private TextField npmField;
@@ -64,10 +66,53 @@ public class PenilaianController {
     }
 
     @FXML
+    private void update() {
+        Mahasiswa selected = tabelMahasiswa.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            UiAlerts.show(Alert.AlertType.WARNING, "Pilih data", "Pilih baris mahasiswa yang ingin diperbarui.");
+            return;
+        }
+        String npm = npmField.getText().trim();
+        String nama = namaField.getText().trim().toUpperCase(java.util.Locale.ROOT);
+        Object toggle = nilaiGroup.getSelectedToggle();
+        if (npm.isEmpty() || nama.isEmpty() || toggle == null) {
+            UiAlerts.show(Alert.AlertType.WARNING, "Input kosong", "NPM, nama, dan nilai wajib diisi.");
+            return;
+        }
+
+        if (!npm.equals(selected.getNpm())) {
+            UiAlerts.show(Alert.AlertType.WARNING, "NPM tidak dapat diubah",
+                    "NPM digunakan sebagai kunci data. Gunakan data baru untuk NPM lain.");
+            return;
+        }
+
+        String nilai = ((RadioButton) toggle).getText();
+        try {
+            if (grades.update(new Mahasiswa(npm, nama, nilai))) {
+                reloadGrades();
+                clear();
+            } else {
+                UiAlerts.show(Alert.AlertType.WARNING, "Data tidak ditemukan",
+                        "Data dengan NPM tersebut tidak tersedia.");
+            }
+        } catch (SQLException exception) {
+            UiAlerts.show(Alert.AlertType.ERROR, "Gagal memperbarui nilai", exception.getMessage());
+        }
+    }
+
+    @FXML
     private void delete() {
         Mahasiswa selected = tabelMahasiswa.getSelectionModel().getSelectedItem();
         if (selected == null) {
             UiAlerts.show(Alert.AlertType.WARNING, "Pilih data", "Pilih baris mahasiswa yang ingin dihapus.");
+            return;
+        }
+        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmation.setTitle("Konfirmasi hapus");
+        confirmation.setHeaderText("Hapus data mahasiswa?");
+        confirmation.setContentText(selected.getNpm() + " - " + selected.getNama());
+        Optional<ButtonType> result = confirmation.showAndWait();
+        if (result.isEmpty() || result.get() != ButtonType.OK) {
             return;
         }
         try {

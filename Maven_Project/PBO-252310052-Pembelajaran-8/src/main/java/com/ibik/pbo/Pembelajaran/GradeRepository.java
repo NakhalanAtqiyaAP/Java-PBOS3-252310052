@@ -27,7 +27,6 @@ public class GradeRepository {
     public void save(Mahasiswa mahasiswa) throws SQLException {
         String sql = """
                 INSERT INTO grades (npm, fullname, grade) VALUES (?, ?, ?)
-                ON CONFLICT (npm) DO UPDATE SET fullname = EXCLUDED.fullname, grade = EXCLUDED.grade
                 """;
         try (Connection connection = ConnectionDB.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -35,6 +34,17 @@ public class GradeRepository {
             statement.setString(2, mahasiswa.getNama());
             statement.setString(3, mahasiswa.getNilai());
             statement.executeUpdate();
+        }
+    }
+
+    public boolean update(Mahasiswa mahasiswa) throws SQLException {
+        String sql = "UPDATE grades SET fullname = ?, grade = ? WHERE npm = ?";
+        try (Connection connection = ConnectionDB.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, mahasiswa.getNama());
+            statement.setString(2, mahasiswa.getNilai());
+            statement.setString(3, mahasiswa.getNpm());
+            return statement.executeUpdate() > 0;
         }
     }
 
