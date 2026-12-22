@@ -66,13 +66,16 @@ public class SidebarController {
                 break;
             case "StafRS":
                 visibilitySet(btnMenuPengajuan, true);
+                visibilitySet(btnMenuRuangan, true);
                 break;
             case "Teknisi":
                 visibilitySet(btnMenuPengajuan, true);
                 visibilitySet(btnMenuPerawat, true);
+                visibilitySet(btnMenuRuangan, true);
                 break;
             case "Manajemen":
                 visibilitySet(btnMenuLaporan, true);
+                visibilitySet(btnMenuRuangan, true);
                 break;
         }
     }

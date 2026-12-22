@@ -2,8 +2,6 @@ package com.simafars.controller;
 
 import java.util.Optional;
 
-import com.simafars.controller.RuanganController.RuanganRow;
-
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -38,7 +36,7 @@ public class RuanganController {
     @FXML private TableColumn<RuanganRow, String> colLokasi;
     @FXML private TableColumn<RuanganRow, String> colFungsi;
     @FXML private TableColumn<RuanganRow, String> colAsset;
-     @FXML private TableColumn<RuanganRow, String> colAksesUser;
+    @FXML private TableColumn<RuanganRow, String> colAksesUser;
     @FXML private TableColumn<RuanganRow, String> colStatus;
 
     @FXML private Label lblTitle;
@@ -57,12 +55,11 @@ public class RuanganController {
         "Aktif", "Nonaktif"
     );
 
-
     @FXML
     public void initialize() {
-        String role  = SidebarController.currentRole;
+        String role = SidebarController.currentRole;
         canManage = "Administrator".equals(role) || "Teknisi".equals(role);
-        
+
         lblUserInfo.setText(SidebarController.currentUsername + " - " + SidebarController.currentRole);
 
         btnAddRuangan.setVisible(canManage);
@@ -82,22 +79,28 @@ public class RuanganController {
         colId.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getId()));
         colNamaRuangan.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getNamaRuangan()));
         colLokasi.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getLokasi()));
-        colAsset.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().getAsset())));
+        colAsset.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getAsset()));
         colFungsi.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getFungsi()));
+        colAksesUser.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getAksesUser()));
         colStatus.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getStatus()));
     }
 
     private void loadData() {
         masterData.addAll(
-            new RuanganRow("R-001", "Ruang Operasi 1", "Ruang Operasi 1", "Operasi Bedah", 5, "stafrs, manajemen", "Aktif"),
-            new RuanganRow("R-002", "ICU - Lantai 2", "ICU - Lantai 2", "Perawatan Intensif", 10, "stafrs, manajemen", "Aktif"),
-            new RuanganRow("R-003", "UGD - Bed 3", "UGD - Bed 3", "Gawat Darurat", 8, "stafrs, manajemen", "Nonaktif"),
-            new RuanganRow("R-004", "Ruang Sterilisasi", "Ruang Sterilisasi", "Sterilisasi Alat Medis", 3, "stafrs, manajemen", "Aktif"),
-            new RuanganRow("R-005", "Ruang Utilitas MEP", "Ruang Utilitas MEP", "Pemeliharaan Mekanikal dan Elektrikal", 2, "stafrs, manajemen", "Aktif")
+            new RuanganRow("R-001", "Ruang Operasi 1", "Ruang Operasi 1", "Operasi Bedah",
+                "AC Central Daikin 5 PK", "stafrs, manajemen", "Aktif"),
+            new RuanganRow("R-002", "ICU - Lantai 2", "ICU - Lantai 2", "Perawatan Intensif",
+                "Ventilator Philips V60", "stafrs, manajemen", "Aktif"),
+            new RuanganRow("R-003", "UGD - Bed 3", "UGD - Bed 3", "Gawat Darurat",
+                "Defibrillator Zoll R", "stafrs, manajemen", "Nonaktif"),
+            new RuanganRow("R-004", "Ruang Sterilisasi", "Ruang Sterilisasi", "Sterilisasi Alat Medis",
+                "Autoclave Tuttnauer", "stafrs, manajemen", "Aktif"),
+            new RuanganRow("R-005", "Ruang Utilitas MEP", "Ruang Utilitas MEP", "Pemeliharaan Mekanikal dan Elektrikal",
+                "Generator Darurat 250kVA", "stafrs, manajemen", "Aktif")
         );
     }
 
-      private boolean canAcsessRuangan(RuanganRow ruangan) {
+    private boolean canAcsessRuangan(RuanganRow ruangan) {
         if (canManage) {
             return true;
         }
@@ -129,12 +132,14 @@ public class RuanganController {
         txtSearch.textProperty().addListener((obs, oldVal, newVal) -> useFilter());
         cbStatus.valueProperty().addListener((obs, oldVal, newVal) -> useFilter());
         cbLokasi.valueProperty().addListener((obs, oldVal, newVal) -> useFilter());
+
+        useFilter();
     }
 
     private void useFilter() {
         String keyword = txtSearch.getText() == null ? "" : txtSearch.getText().trim().toLowerCase();
         String status = cbStatus.getValue();
-        String lokasi= cbLokasi.getValue();
+        String lokasi = cbLokasi.getValue();
 
         filteredData.setPredicate(ruangan -> {
             if (!canAcsessRuangan(ruangan)) {
@@ -142,10 +147,11 @@ public class RuanganController {
             }
             boolean matchSearch = keyword.isEmpty()
                 || ruangan.getId().toLowerCase().contains(keyword)
-                || ruangan.getNamaRuangan().toLowerCase().contains(keyword);
+                || ruangan.getNamaRuangan().toLowerCase().contains(keyword)
+                || ruangan.getAsset().toLowerCase().contains(keyword);
             boolean matchStatus = status == null || status.equals("Semua Status")
                 || ruangan.getStatus().equals(status);
-            boolean matchLokasi= lokasi== null || lokasi.equals("Semua Lokasi")
+            boolean matchLokasi = lokasi == null || lokasi.equals("Semua Lokasi")
                 || ruangan.getLokasi().equals(lokasi);
 
             return matchSearch && matchStatus && matchLokasi;
@@ -224,14 +230,14 @@ public class RuanganController {
         grid.setVgap(10);
         grid.setPadding(new Insets(20, 20, 10, 20));
 
-        
         TextField tfId = new TextField(isEdit ? existing.getId() : generateNextId());
         tfId.setDisable(true);
         TextField tfNama = new TextField(isEdit ? existing.getNamaRuangan() : "");
         ComboBox<String> formLokasi = new ComboBox<>(listLokasi);
         formLokasi.setValue(isEdit ? existing.getLokasi() : listLokasi.get(0));
         TextField tfFungsi = new TextField(isEdit ? existing.getFungsi() : "");
-        TextField tfJmlAset = new TextField(isEdit ? String.valueOf(existing.getAsset()) : "0");
+        TextField tfAsset = new TextField(isEdit ? existing.getAsset() : "");
+        tfAsset.setPromptText("Contoh: Ventilator Philips V60, Monitor Pasien");
         TextField tfAkses = new TextField(isEdit ? existing.getAksesUser() : "");
         tfAkses.setPromptText("Contoh: stafrs, manajemen");
 
@@ -239,7 +245,7 @@ public class RuanganController {
         grid.addRow(1, new Label("Nama Ruangan:"), tfNama);
         grid.addRow(2, new Label("Lokasi:"), formLokasi);
         grid.addRow(3, new Label("Fungsi Ruangan:"), tfFungsi);
-        grid.addRow(4, new Label("Jumlah Aset:"), tfJmlAset);
+        grid.addRow(4, new Label("Asset:"), tfAsset);
         grid.addRow(5, new Label("Diarahkan Ke:"), tfAkses);
 
         dialog.getDialogPane().setContent(grid);
@@ -251,12 +257,13 @@ public class RuanganController {
                     alert.showAndWait();
                     return null;
                 }
+                String assetText = tfAsset.getText().trim();
                 return new RuanganRow(
                     tfId.getText().trim(),
                     tfNama.getText().trim(),
                     formLokasi.getValue(),
                     tfFungsi.getText().trim(),
-                    Integer.parseInt(tfJmlAset.getText().trim()),
+                    assetText.isEmpty() ? "-" : assetText,
                     tfAkses.getText().trim(),
                     isEdit ? existing.getStatus() : "Aktif"
                 );
@@ -288,17 +295,17 @@ public class RuanganController {
         private String namaRuangan;
         private String lokasi;
         private String fungsi;
-        private int Asset;
+        private String asset;
         private String aksesUser;
         private String status;
 
         public RuanganRow(String id, String namaRuangan, String lokasi, String fungsi,
-                          int Aset, String aksesUser, String status) {
+                          String asset, String aksesUser, String status) {
             this.id = id;
             this.namaRuangan = namaRuangan;
             this.lokasi = lokasi;
             this.fungsi = fungsi;
-            this.Asset = Asset;
+            this.asset = asset;
             this.aksesUser = aksesUser;
             this.status = status;
         }
@@ -310,8 +317,8 @@ public class RuanganController {
         public void setLokasi(String lokasi) { this.lokasi = lokasi; }
         public String getFungsi() { return fungsi; }
         public void setFungsi(String fungsi) { this.fungsi = fungsi; }
-        public int getAsset() { return Asset; }
-        public void setAsset(int Asset) { this.Asset = Asset; }
+        public String getAsset() { return asset; }
+        public void setAsset(String asset) { this.asset = asset; }
         public String getAksesUser() { return aksesUser; }
         public void setAksesUser(String aksesUser) { this.aksesUser = aksesUser; }
         public String getStatus() { return status; }
