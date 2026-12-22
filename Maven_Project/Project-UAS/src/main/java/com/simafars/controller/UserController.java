@@ -226,7 +226,7 @@ public class UserController {
     }
 
     private String generateNextId() {
-        return String.format("A-%03d", masterData.size() + 1);
+        return String.format("A%03d", masterData.size() + 1);
     }
 
     public static class UserRow {
