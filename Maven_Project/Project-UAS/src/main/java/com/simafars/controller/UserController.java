@@ -86,7 +86,7 @@ public class UserController {
 
     private void setupFilter() {
         cbRole.getItems().add("Semua Role");
-        cbRole.getItems().addAll(listUsername);
+        cbRole.getItems().addAll(listRole);
         cbRole.setValue("Semua Role");
 
 
@@ -192,7 +192,7 @@ public class UserController {
 
         grid.addRow(0, new Label("ID User:"), tfId);
         grid.addRow(1, new Label("Nama User:"), tfUsername);
-        grid.addRow(3, new Label("Role:"), formRole);
+        grid.addRow(2, new Label("Role:"), formRole);
 
         dialog.getDialogPane().setContent(grid);
 
@@ -216,7 +216,7 @@ public class UserController {
         Optional<UserRow> hasil = dialog.showAndWait();
         hasil.ifPresent(row -> {
             if (isEdit) {
-                existing.setUsernamegetUsername(row.getUsername());
+                existing.setUsername(row.getUsername());
                 existing.setRole(row.getRole());
                 tblUser.refresh();
             } else {
@@ -226,26 +226,26 @@ public class UserController {
     }
 
     private String generateNextId() {
-        return String.format("AST-%03d", masterData.size() + 1);
+        return String.format("A-%03d", masterData.size() + 1);
     }
 
     public static class UserRow {
         private final String id;
-        private String UsernamegetUsername;
+        private String Username;
         private String Role;
         private String status;
 
-        public UserRow(String id, String UsernamegetUsername, String Role,
+        public UserRow(String id, String Username, String Role,
                          String status) {
             this.id = id;
-            this.UsernamegetUsername = UsernamegetUsername;
+            this.Username = Username;
             this.Role = Role;
             this.status = status;
         }
 
         public String getId() { return id; }
-        public String getUsername() { return UsernamegetUsername; }
-        public void setUsernamegetUsername(String UsernamegetUsername) { this.UsernamegetUsername = UsernamegetUsername; }
+        public String getUsername() { return Username; }
+        public void setUsername(String Username) { this.Username = Username; }
         public String getRole() { return Role; }
         public void setRole(String Role) { this.Role = Role; }
         public String getStatus() { return status; }
