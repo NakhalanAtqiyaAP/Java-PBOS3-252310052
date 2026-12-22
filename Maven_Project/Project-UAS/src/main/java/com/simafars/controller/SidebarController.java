@@ -124,8 +124,8 @@ public class SidebarController {
 
     @FXML
     void handleMenuRuangan(ActionEvent event) {
+        loadPage("RuanganPage");
         setActiveMenu(btnMenuRuangan);
-        showInfo("Kelola Ruang");
     }
 
     @FXML
