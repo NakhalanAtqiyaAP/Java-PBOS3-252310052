@@ -16,7 +16,6 @@ public class SidebarController {
     public static String currentRole = "Admin";
 
     @FXML private StackPane contentArea;
-
     @FXML private Button btnMenuDashboard;
     @FXML private Button btnMenuResiko;
     @FXML private Button btnMenuAsset;
@@ -108,8 +107,8 @@ public class SidebarController {
 
     @FXML
     void handleMenuKelolaPengajuan(ActionEvent event) {
+        loadPage("PengajuanPage");
         setActiveMenu(btnMenuKelolaPengajuan);
-        showInfo("Kelola Pengajuan");
     }
 
     @FXML
