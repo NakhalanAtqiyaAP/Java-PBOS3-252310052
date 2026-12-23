@@ -204,9 +204,9 @@ public class PengajuanController {
                 || pengajuan.getPengajuan().toLowerCase().contains(keyword);
             boolean matchRuangan = ruangan == null || ruangan.equals("Semua Ruangan")
                 || pengajuan.getRuangan().equals(ruangan);
-            boolean matchAsset = asset == null || asset.equals("Semua asset")
+            boolean matchAsset = asset == null || asset.equals("Semua Asset")
                 || pengajuan.getAsset().equals(asset);
-            boolean matchUrgensi= urgensi== null || urgensi.equals("Semua urgensi")
+            boolean matchUrgensi= urgensi== null || urgensi.equals("Semua Urgensi")
                 || pengajuan.getUrgensi().equals(urgensi);
 
             return matchSearch && matchRuangan && matchAsset && matchUrgensi;
