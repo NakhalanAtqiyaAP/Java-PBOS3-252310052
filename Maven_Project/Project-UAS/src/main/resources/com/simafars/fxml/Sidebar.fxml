@@ -69,9 +69,9 @@
                </font>
             </Button>
             <Button fx:id="btnMenuPerawat" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
-                    onAction="#handleMenuPerawat" prefHeight="40.0"
+                    onAction="#handleMenuKelolaPengajuan" prefHeight="40.0"
                     style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
-                    text="Kelola Perawatan" textFill="WHITE">
+                    text="Kelola Pengajuan" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="13.0" />
                </font>

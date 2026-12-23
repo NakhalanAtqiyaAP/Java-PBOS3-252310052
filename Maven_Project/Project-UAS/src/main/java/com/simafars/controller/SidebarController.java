@@ -50,7 +50,7 @@ public class SidebarController {
         visibilitySet(btnMenuResiko, false);
         visibilitySet(btnMenuAsset, false);
         visibilitySet(btnMenuRuangan, false);
-        visibilitySet(btnMenuPengajuan, false);
+        visibilitySet(btnMenuKelolaPengajuan, false);
         visibilitySet(btnMenuPengguna, false);
         visibilitySet(btnMenuLaporan, false);
 
@@ -60,15 +60,15 @@ public class SidebarController {
                 visibilitySet(btnMenuResiko, true);
                 visibilitySet(btnMenuAsset, true);
                 visibilitySet(btnMenuRuangan, true);
-                visibilitySet(btnMenuPengajuan, true);
+                visibilitySet(btnMenuKelolaPengajuan, true);
                 visibilitySet(btnMenuPengguna, true);
                 visibilitySet(btnMenuLaporan, true);
                 break;
-            case "StafRS":
+            case "StaffRS":
                 visibilitySet(btnMenuPengajuan, true);
                 visibilitySet(btnMenuRuangan, true);
                 visibilitySet(btnMenuAsset, true);
-                visibilitySet(btnMenuPengajuan, true);
+                visibilitySet(btnMenuKelolaPengajuan, true);
                 break;
             case "Teknisi":
                 visibilitySet(btnMenuPengajuan, true);
@@ -91,7 +91,7 @@ public class SidebarController {
     private void setActiveMenu(Button activeButton) {
         Button[] allButtons = {
             btnMenuDashboard, btnMenuPengajuan, btnMenuResiko,
-            btnMenuAsset, btnMenuRuangan, btnMenuPengajuan,
+            btnMenuAsset, btnMenuRuangan, btnMenuKelolaPengajuan,
             btnMenuPengguna, btnMenuLaporan
         };
         for (Button btn : allButtons) {
@@ -112,9 +112,9 @@ public class SidebarController {
     }
 
     @FXML
-    void handleMenuPengajuan(ActionEvent event) {
-        setActiveMenu(btnMenuPengajuan);
-        showInfo("Pengajuan Perawatan");
+    void handleMenuKelolaPengajuan(ActionEvent event) {
+        setActiveMenu(btnMenuKelolaPengajuan);
+        showInfo("Kelola Pengajuan");
     }
 
     @FXML
@@ -122,11 +122,12 @@ public class SidebarController {
         setActiveMenu(btnMenuResiko);
         showInfo("Persiapan Resiko");
     }
-@FXML
-  void handleMenuAsset(ActionEvent event) {
-    loadPage("AssetPage");
-    setActiveMenu(btnMenuAsset);
-}
+
+    @FXML
+    void handleMenuAsset(ActionEvent event) {
+        loadPage("AssetPage");
+        setActiveMenu(btnMenuAsset);
+    }
 
     @FXML
     void handleMenuRuangan(ActionEvent event) {
@@ -135,15 +136,15 @@ public class SidebarController {
     }
 
     @FXML
-    void handleMenuPengajuanan(ActionEvent event) {
-    loadPage("PengajuanPage");
-    setActiveMenu(btnMenuPengajuan);
+    void handleMenuPerawat(ActionEvent event) {
+        loadPage("PengajuanPage");
+        setActiveMenu(btnMenuPengajuan);
     }
 
     @FXML
     void handleMenuPengguna(ActionEvent event) {
-    loadPage("UserPage");
-    setActiveMenu(btnMenuPengguna);
+        loadPage("UserPage");
+        setActiveMenu(btnMenuPengguna);
     }
 
     @FXML
