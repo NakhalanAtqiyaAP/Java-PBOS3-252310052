@@ -211,8 +211,7 @@ public class PengajuanController {
     private void setupActionColumn() {
         colAksi.setCellFactory(param -> new TableCell<>() {
             private final Button btnEdit = new Button("Edit");
-            private final Button btnStatus = new Button("Proses");
-            private final HBox container = new HBox(6, btnEdit, btnStatus);
+            private final HBox container = new HBox(6, btnEdit);
 
             {
                 container.setAlignment(Pos.CENTER);
@@ -225,18 +224,6 @@ public class PengajuanController {
                     PengajuanRow row = getTableView().getItems().get(getIndex());
                     openFormPengajuan(row);
                 });
-
-                btnStatus.setOnAction(event -> {
-                    PengajuanRow row = getTableView().getItems().get(getIndex());
-                    if ("Menunggu".equalsIgnoreCase(row.getStatus())) {
-                        row.setStatus("Diproses");
-                    } else if ("Diproses".equalsIgnoreCase(row.getStatus())) {
-                        row.setStatus("Selesai");
-                    } else {
-                        row.setStatus("Menunggu");
-                    }
-                    tblPengajuan.refresh();
-                });
             }
 
             @Override
@@ -245,26 +232,6 @@ public class PengajuanController {
                 if (empty) {
                     setGraphic(null);
                 } else {
-                    PengajuanRow row = getTableView().getItems().get(getIndex());
-                    if ("Menunggu".equalsIgnoreCase(row.getStatus())) {
-                        btnStatus.setText("Proses");
-                        btnStatus.setStyle(
-                            "-fx-background-color: #d97706; -fx-text-fill: white; " +
-                            "-fx-background-radius: 5px; -fx-cursor: hand; -fx-font-size: 11px;"
-                        );
-                    } else if ("Diproses".equalsIgnoreCase(row.getStatus())) {
-                        btnStatus.setText("Selesaikan");
-                        btnStatus.setStyle(
-                            "-fx-background-color: #16a34a; -fx-text-fill: white; " +
-                            "-fx-background-radius: 5px; -fx-cursor: hand; -fx-font-size: 11px;"
-                        );
-                    } else {
-                        btnStatus.setText("Reset");
-                        btnStatus.setStyle(
-                            "-fx-background-color: #64748b; -fx-text-fill: white; " +
-                            "-fx-background-radius: 5px; -fx-cursor: hand; -fx-font-size: 11px;"
-                        );
-                    }
                     setGraphic(container);
                 }
             }
