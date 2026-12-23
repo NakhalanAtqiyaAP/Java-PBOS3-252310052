@@ -22,7 +22,7 @@ public class SidebarController {
     @FXML private Button btnMenuResiko;
     @FXML private Button btnMenuAsset;
     @FXML private Button btnMenuRuangan;
-    @FXML private Button btnMenuPerawat;
+    @FXML private Button btnMenuKelolaPengajuan;
     @FXML private Button btnMenuPengguna;
     @FXML private Button btnMenuLaporan;
 
@@ -50,7 +50,7 @@ public class SidebarController {
         visibilitySet(btnMenuResiko, false);
         visibilitySet(btnMenuAsset, false);
         visibilitySet(btnMenuRuangan, false);
-        visibilitySet(btnMenuPerawat, false);
+        visibilitySet(btnMenuPengajuan, false);
         visibilitySet(btnMenuPengguna, false);
         visibilitySet(btnMenuLaporan, false);
 
@@ -60,7 +60,7 @@ public class SidebarController {
                 visibilitySet(btnMenuResiko, true);
                 visibilitySet(btnMenuAsset, true);
                 visibilitySet(btnMenuRuangan, true);
-                visibilitySet(btnMenuPerawat, true);
+                visibilitySet(btnMenuPengajuan, true);
                 visibilitySet(btnMenuPengguna, true);
                 visibilitySet(btnMenuLaporan, true);
                 break;
@@ -68,10 +68,10 @@ public class SidebarController {
                 visibilitySet(btnMenuPengajuan, true);
                 visibilitySet(btnMenuRuangan, true);
                 visibilitySet(btnMenuAsset, true);
+                visibilitySet(btnMenuPengajuan, true);
                 break;
             case "Teknisi":
                 visibilitySet(btnMenuPengajuan, true);
-                visibilitySet(btnMenuPerawat, true);
                 visibilitySet(btnMenuRuangan, true);
                 visibilitySet(btnMenuAsset, true);
                 break;
@@ -91,7 +91,7 @@ public class SidebarController {
     private void setActiveMenu(Button activeButton) {
         Button[] allButtons = {
             btnMenuDashboard, btnMenuPengajuan, btnMenuResiko,
-            btnMenuAsset, btnMenuRuangan, btnMenuPerawat,
+            btnMenuAsset, btnMenuRuangan, btnMenuPengajuan,
             btnMenuPengguna, btnMenuLaporan
         };
         for (Button btn : allButtons) {
@@ -135,9 +135,9 @@ public class SidebarController {
     }
 
     @FXML
-    void handleMenuPerawat(ActionEvent event) {
-        setActiveMenu(btnMenuPerawat);
-        showInfo("Kelola Perawatan");
+    void handleMenuPengajuanan(ActionEvent event) {
+    loadPage("PengajuanPage");
+    setActiveMenu(btnMenuPengajuan);
     }
 
     @FXML
