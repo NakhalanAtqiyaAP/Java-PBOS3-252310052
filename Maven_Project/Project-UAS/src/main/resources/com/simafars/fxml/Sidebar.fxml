@@ -36,14 +36,6 @@
                   <Font name="System Bold" size="13.0" />
                </font>
             </Button>
-            <Button fx:id="btnMenuPengajuan" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
-                    onAction="#handleMenuPengajuan" prefHeight="40.0"
-                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
-                    text="Pengajuan Perawatan" textFill="WHITE" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="13.0" />
-               </font>
-            </Button>
             <Button fx:id="btnMenuResiko" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
                     onAction="#handleMenuResiko" prefHeight="40.0"
                     style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
@@ -68,7 +60,7 @@
                   <Font name="System Bold" size="13.0" />
                </font>
             </Button>
-            <Button fx:id="btnMenuPerawat" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+            <Button fx:id="btnMenuKelolaPengajuan" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
                     onAction="#handleMenuKelolaPengajuan" prefHeight="40.0"
                     style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
                     text="Kelola Pengajuan" textFill="WHITE">

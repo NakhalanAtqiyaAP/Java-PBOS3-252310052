@@ -18,7 +18,6 @@ public class SidebarController {
     @FXML private StackPane contentArea;
 
     @FXML private Button btnMenuDashboard;
-    @FXML private Button btnMenuPengajuan;
     @FXML private Button btnMenuResiko;
     @FXML private Button btnMenuAsset;
     @FXML private Button btnMenuRuangan;
@@ -46,7 +45,6 @@ public class SidebarController {
     }
 
     private void roleAcsess(String role) {
-        visibilitySet(btnMenuPengajuan, false);
         visibilitySet(btnMenuResiko, false);
         visibilitySet(btnMenuAsset, false);
         visibilitySet(btnMenuRuangan, false);
@@ -56,7 +54,6 @@ public class SidebarController {
 
         switch (role) {
             case "Administrator":
-                visibilitySet(btnMenuPengajuan, true);
                 visibilitySet(btnMenuResiko, true);
                 visibilitySet(btnMenuAsset, true);
                 visibilitySet(btnMenuRuangan, true);
@@ -65,13 +62,11 @@ public class SidebarController {
                 visibilitySet(btnMenuLaporan, true);
                 break;
             case "StaffRS":
-                visibilitySet(btnMenuPengajuan, true);
                 visibilitySet(btnMenuRuangan, true);
                 visibilitySet(btnMenuAsset, true);
                 visibilitySet(btnMenuKelolaPengajuan, true);
                 break;
             case "Teknisi":
-                visibilitySet(btnMenuPengajuan, true);
                 visibilitySet(btnMenuRuangan, true);
                 visibilitySet(btnMenuAsset, true);
                 break;
@@ -90,7 +85,7 @@ public class SidebarController {
 
     private void setActiveMenu(Button activeButton) {
         Button[] allButtons = {
-            btnMenuDashboard, btnMenuPengajuan, btnMenuResiko,
+            btnMenuDashboard, btnMenuResiko,
             btnMenuAsset, btnMenuRuangan, btnMenuKelolaPengajuan,
             btnMenuPengguna, btnMenuLaporan
         };
@@ -133,12 +128,6 @@ public class SidebarController {
     void handleMenuRuangan(ActionEvent event) {
         loadPage("RuanganPage");
         setActiveMenu(btnMenuRuangan);
-    }
-
-    @FXML
-    void handleMenuPerawat(ActionEvent event) {
-        loadPage("PengajuanPage");
-        setActiveMenu(btnMenuPengajuan);
     }
 
     @FXML
