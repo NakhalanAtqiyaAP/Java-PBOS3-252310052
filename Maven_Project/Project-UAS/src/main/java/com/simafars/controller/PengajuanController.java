@@ -3,8 +3,6 @@ package com.simafars.controller;
 import java.io.File;
 import java.util.Optional;
 
-import com.simafars.controller.PengajuanController.PengajuanRow;
-
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -150,22 +148,22 @@ public class PengajuanController {
         );
     }
 
-    private boolean canAcsessPengajuan(PengajuanRow pengajuan) {
-        if (canManage) {
-            return true;
-        }
-        String currentUser = SidebarController.currentUsername == null
-            ? "" : SidebarController.currentUsername.trim().toLowerCase();
-        String akses = pengajuan.getUser() == null
-            ? "" : pengajuan.getUser().toLowerCase();
+    // private boolean canAcsessPengajuan(PengajuanRow pengajuan) {
+    //     if (canManage) {
+    //         return true;
+    //     }
+    //     String currentUser = SidebarController.currentUsername == null
+    //         ? "" : SidebarController.currentUsername.trim().toLowerCase();
+    //     String akses = pengajuan.getUser() == null
+    //         ? "" : pengajuan.getUser().toLowerCase();
 
-        for (String u : akses.split(",")) {
-            if (u.trim().equals(currentUser) && !currentUser.isEmpty()) {
-                return true;
-            }
-        }
-        return false;
-    }
+    //     for (String u : akses.split(",")) {
+    //         if (u.trim().equals(currentUser) && !currentUser.isEmpty()) {
+    //             return true;
+    //         }
+    //     }
+    //     return false;
+    // }
 
     private void setupFilter() {
         cbRuangan.getItems().add("Semua Ruangan");
@@ -196,9 +194,9 @@ public class PengajuanController {
         String urgensi= cbUrgensi.getValue();
 
         filteredData.setPredicate(pengajuan -> {
-            if (!canAcsessPengajuan(pengajuan)) {
-                return false;
-            }
+            // if (!canAcsessPengajuan(pengajuan)) {
+            //     return false;
+            // }
             boolean matchSearch = keyword.isEmpty()
                 || pengajuan.getId().toLowerCase().contains(keyword)
                 || pengajuan.getPengajuan().toLowerCase().contains(keyword);
