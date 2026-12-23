@@ -57,9 +57,9 @@
                   <TableColumn fx:id="colDeskripsi" prefWidth="143.0" text="Deskripsi" />
                   <TableColumn fx:id="colRuangan" prefWidth="58.0" text="Ruangan" />
                   <TableColumn fx:id="colAsset" prefWidth="119.0" text="Asset" />
-                  <TableColumn fx:id="colUrgensi" minWidth="0.0" prefWidth="96.0" text="Urgensi" />
                   <TableColumn fx:id="colDokumentasi" prefWidth="83.0" text="Dokumentasi" />
                   <TableColumn fx:id="colUser" prefWidth="83.0" text="Pengaju" />
+                  <TableColumn fx:id="colUrgensi" minWidth="0.0" prefWidth="96.0" text="Urgensi" />
                   <TableColumn fx:id="colStatus" prefWidth="83.0" text="Status" />
                   <TableColumn fx:id="colAksi" prefWidth="146.0" text="Aksi" />
                </columns>
