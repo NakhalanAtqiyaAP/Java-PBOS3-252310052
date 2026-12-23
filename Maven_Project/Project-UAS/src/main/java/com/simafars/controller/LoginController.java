@@ -54,8 +54,8 @@ public class LoginController {
         if (username.equalsIgnoreCase("admin") && password.equals("admin123")) {
             return "Administrator";
         }
-        if (username.equalsIgnoreCase("stafrs") && password.equals("staf123")) {
-            return "Perawat";
+        if (username.equalsIgnoreCase("staff") && password.equals("staff123")) {
+            return "StaffRS";
         }
         if (username.equalsIgnoreCase("teknisi") && password.equals("tek123")) {
             return "Teknisi";
