@@ -2,8 +2,6 @@ package com.simafars.controller;
 
 import java.util.Optional;
 
-import com.simafars.controller.RuanganController.RuanganRow;
-
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
