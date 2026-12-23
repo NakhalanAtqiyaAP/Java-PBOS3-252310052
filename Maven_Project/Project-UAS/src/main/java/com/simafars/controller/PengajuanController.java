@@ -71,7 +71,7 @@ public class PengajuanController {
     @FXML
     public void initialize() {
         String role = SidebarController.currentRole;
-        canManage = "Administrator".equals(role) || "Staffrs".equals(role);
+        canManage = "Administrator".equals(role) || "StaffRS".equals(role);
 
         lblUserInfo.setText(SidebarController.currentUsername + " - " + SidebarController.currentRole);
 
