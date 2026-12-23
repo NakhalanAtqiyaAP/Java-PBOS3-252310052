@@ -142,9 +142,9 @@ public class PengajuanController {
 
     private void loadData() {
         masterData.addAll(
-          new PengajuanRow("AST-001", "AC Ruang Operasi Bocor", "AC bocor saat digunakan, perlu perbaikan segera.", "Ruang Operasi 1", "Fasilitas HVAC", "ac_bocor.jpg", "Tinggi", "Menunggu", "user1"),
-          new PengajuanRow("AST-002", "Lampu ICU Mati", "Lampu di ICU mati, perlu penggantian.", "ICU - Lantai 2", "Alat Medis", "lampu_icu.pdf", "Sedang", "Diproses", "user2"),
-          new PengajuanRow("AST-003", "Sterilisasi Alat Gagal", "Proses sterilisasi gagal, perlu pengecekan alat.", "Ruang Sterilisasi", "Alat Sterilisasi", "sterilisasi_gagal.jpg", "Kritis", "Selesai", "user3")
+          new PengajuanRow("PNJ-001", "AC Ruang Operasi Bocor", "AC bocor saat digunakan, perlu perbaikan segera.", "Ruang Operasi 1", "Fasilitas HVAC", "ac_bocor.jpg", "Tinggi", "Menunggu", "user1"),
+          new PengajuanRow("PNJ-002", "Lampu ICU Mati", "Lampu di ICU mati, perlu penggantian.", "ICU - Lantai 2", "Alat Medis", "lampu_icu.pdf", "Sedang", "Diproses", "user2"),
+          new PengajuanRow("PNJ-003", "Sterilisasi Alat Gagal", "Proses sterilisasi gagal, perlu pengecekan alat.", "Ruang Sterilisasi", "Alat Sterilisasi", "sterilisasi_gagal.jpg", "Kritis", "Selesai", "user3")
         );
     }
 
@@ -361,7 +361,7 @@ public class PengajuanController {
     }
 
     private String generateNextId() {
-        return String.format("AST-%03d", masterData.size() + 1);
+        return String.format("PNJ-%03d", masterData.size() + 1);
     }
 
      public static class PengajuanRow {
