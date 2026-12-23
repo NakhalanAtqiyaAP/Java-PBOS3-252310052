@@ -3,6 +3,8 @@ package com.simafars.controller;
 import java.io.File;
 import java.util.Optional;
 
+import com.simafars.controller.PengajuanController.PengajuanRow;
+
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -44,6 +46,7 @@ public class PengajuanController {
     @FXML private TableColumn<PengajuanRow, String> colRuangan;
     @FXML private TableColumn<PengajuanRow, String> colUrgensi;
     @FXML private TableColumn<PengajuanRow, String> colStatus;
+    @FXML private TableColumn<PengajuanRow, String> colUser;  
 
     @FXML private Label lblTitle;
     @FXML private Label lblUserInfo;
@@ -96,6 +99,8 @@ public class PengajuanController {
         colRuangan.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getRuangan()));
         colDeskripsi.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getDeskripsi()));
         colAsset.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getAsset()));
+        colUrgensi.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getUrgensi()));
+        colUser.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getUser()));
         colStatus.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getStatus()));
     }
 
@@ -131,7 +136,7 @@ public class PengajuanController {
         grid.addRow(rowIndex++, new Label("Dokumentasi:"), new Label(pengajuan.getDokumentasi()));
         grid.addRow(rowIndex++, new Label("Urgensi:"), new Label(pengajuan.getUrgensi()));
         grid.addRow(rowIndex++, new Label("Status:"), new Label(pengajuan.getStatus()));
-        grid.addRow(rowIndex++, new Label("Pengaju / Akses:"), new Label(pengajuan.getAksesUser()));
+        grid.addRow(rowIndex++, new Label("Pengaju / Akses:"), new Label(pengajuan.getUser()));
         
     dialog.getDialogPane().setContent(grid);
     dialog.showAndWait();
@@ -151,8 +156,8 @@ public class PengajuanController {
         }
         String currentUser = SidebarController.currentUsername == null
             ? "" : SidebarController.currentUsername.trim().toLowerCase();
-        String akses = pengajuan.getAksesUser() == null
-            ? "" : pengajuan.getAksesUser().toLowerCase();
+        String akses = pengajuan.getUser() == null
+            ? "" : pengajuan.getUser().toLowerCase();
 
         for (String u : akses.split(",")) {
             if (u.trim().equals(currentUser) && !currentUser.isEmpty()) {
@@ -322,7 +327,7 @@ public class PengajuanController {
                 }
                 String docValue = tfDokumentasi.getText().trim().isEmpty()
                     ? "-" : tfDokumentasi.getText().trim();
-                String pengaju = isEdit ? existing.getAksesUser()
+                String pengaju = isEdit ? existing.getUser()
                     : (SidebarController.currentUsername == null ? "user" : SidebarController.currentUsername);
 
                 return new PengajuanRow(
@@ -370,10 +375,10 @@ public class PengajuanController {
         private String dokumentasi;
         private String urgensi;
         private String status;
-        private String aksesUser;
+        private String User;
 
         public PengajuanRow(String id, String pengajuan, String deskripsi, String ruangan,
-                            String asset, String dokumentasi, String urgensi, String status, String aksesUser) {
+                            String asset, String dokumentasi, String urgensi, String status, String User) {
             this.id = id;
             this.pengajuan = pengajuan;
             this.deskripsi = deskripsi;
@@ -382,7 +387,7 @@ public class PengajuanController {
             this.dokumentasi = dokumentasi;
             this.urgensi = urgensi;
             this.status = status;
-            this.aksesUser = aksesUser;
+            this.User = User;
         }
 
         public String getId() { return id; }
@@ -400,7 +405,7 @@ public class PengajuanController {
         public void setUrgensi(String urgensi) { this.urgensi = urgensi; }
         public String getStatus() { return status; }
         public void setStatus(String status) { this.status = status; }
-        public String getAksesUser() { return aksesUser; }
-        public void setAksesUser(String aksesUser) { this.aksesUser = aksesUser; }
+        public String getUser() { return User; }
+        public void setUser(String User) { this.User = User; }
     }
 }
