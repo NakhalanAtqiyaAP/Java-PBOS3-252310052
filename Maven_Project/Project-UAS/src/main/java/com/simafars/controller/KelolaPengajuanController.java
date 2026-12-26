@@ -28,7 +28,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
 
-public class PengajuanController {
+public class KelolaPengajuanController {
 
     @FXML private Button btnAddAsset;
     @FXML private ComboBox<String> cbUrgensi;
@@ -147,22 +147,22 @@ public class PengajuanController {
         );
     }
 
-    private boolean canAccessPengajuan(PengajuanRow pengajuan) {
-        if (canManage) {
-            return true;
-        }
-        String currentUser = SidebarController.currentUsername == null
-            ? "" : SidebarController.currentUsername.trim().toLowerCase();
-        String akses = pengajuan.getAksesUser() == null
-            ? "" : pengajuan.getAksesUser().toLowerCase();
+    // private boolean canAccessPengajuan(PengajuanRow pengajuan) {
+    //     if (canManage) {
+    //         return true;
+    //     }
+    //     String currentUser = SidebarController.currentUsername == null
+    //         ? "" : SidebarController.currentUsername.trim().toLowerCase();
+    //     String akses = pengajuan.getAksesUser() == null
+    //         ? "" : pengajuan.getAksesUser().toLowerCase();
 
-        for (String u : akses.split(",")) {
-            if (u.trim().equals(currentUser) && !currentUser.isEmpty()) {
-                return true;
-            }
-        }
-        return false;
-    }
+    //     for (String u : akses.split(",")) {
+    //         if (u.trim().equals(currentUser) && !currentUser.isEmpty()) {
+    //             return true;
+    //         }
+    //     }
+    //     return false;
+    // }
 
     private void setupFilter() {
         cbRuangan.getItems().add("Semua Ruangan");
@@ -195,9 +195,9 @@ public class PengajuanController {
         String urgensi = cbUrgensi.getValue();
 
         filteredData.setPredicate(pengajuan -> {
-            if (!canAccessPengajuan(pengajuan)) {
-                return false;
-            }
+            // if (!canAccessPengajuan(pengajuan)) {
+            //     return false;
+            // }
             boolean matchSearch = keyword.isEmpty()
                 || pengajuan.getId().toLowerCase().contains(keyword)
                 || pengajuan.getPengajuan().toLowerCase().contains(keyword)
@@ -215,21 +215,22 @@ public class PengajuanController {
 
     private void setupActionColumn() {
         colAksi.setCellFactory(param -> new TableCell<>() {
-            private final Button btnEdit = new Button("Edit");
+            // private final Button btnEdit = new Button("Edit");
             private final Button btnStatus = new Button("Proses");
-            private final HBox container = new HBox(6, btnEdit, btnStatus);
+            // private final HBox container = new HBox(6, btnEdit, btnStatus);
+             private final HBox container = new HBox(6, btnStatus);
 
             {
                 container.setAlignment(Pos.CENTER);
-                btnEdit.setStyle(
-                    "-fx-background-color: #0e7490; -fx-text-fill: white; " +
-                    "-fx-background-radius: 5px; -fx-cursor: hand; -fx-font-size: 11px;"
-                );
+                // btnEdit.setStyle(
+                //     "-fx-background-color: #0e7490; -fx-text-fill: white; " +
+                //     "-fx-background-radius: 5px; -fx-cursor: hand; -fx-font-size: 11px;"
+                // );
 
-                btnEdit.setOnAction(event -> {
-                    PengajuanRow row = getTableView().getItems().get(getIndex());
-                    openFormPengajuan(row);
-                });
+                // btnEdit.setOnAction(event -> {
+                //     PengajuanRow row = getTableView().getItems().get(getIndex());
+                //     openFormPengajuan(row);
+                // });
 
                 btnStatus.setOnAction(event -> {
                     PengajuanRow row = getTableView().getItems().get(getIndex());
