@@ -47,7 +47,7 @@ public class KelolaPengajuanController {
 
     @FXML private Label lblTitle;
     @FXML private Label lblUserInfo;
-    @FXML private TableView<PengajuanRow> tblPengajuan;
+    @FXML private TableView<PengajuanRow> tblKelolaPengajuan;
     @FXML private TextField txtSearch;
 
     private final ObservableList<PengajuanRow> masterData = FXCollections.observableArrayList();
@@ -102,7 +102,7 @@ public class KelolaPengajuanController {
     }
 
     private void setupRowClick() {
-        tblPengajuan.setRowFactory(tv -> {
+        tblKelolaPengajuan.setRowFactory(tv -> {
             TableRow<PengajuanRow> row = new TableRow<>();
             row.setOnMouseClicked(event -> {
                 if (!row.isEmpty() && event.getClickCount() == 2) {
@@ -178,7 +178,7 @@ public class KelolaPengajuanController {
         cbUrgensi.setValue("Semua Urgensi");
 
         filteredData = new FilteredList<>(masterData, p -> true);
-        tblPengajuan.setItems(filteredData);
+        tblKelolaPengajuan.setItems(filteredData);
 
         txtSearch.textProperty().addListener((obs, oldVal, newVal) -> useFilter());
         cbRuangan.valueProperty().addListener((obs, oldVal, newVal) -> useFilter());
@@ -241,7 +241,7 @@ public class KelolaPengajuanController {
                     } else {
                         row.setStatus("Menunggu");
                     }
-                    tblPengajuan.refresh();
+                    tblKelolaPengajuan.refresh();
                 });
             }
 
@@ -389,7 +389,7 @@ public class KelolaPengajuanController {
                 existing.setDokumentasi(row.getDokumentasi());
                 existing.setUrgensi(row.getUrgensi());
                 existing.setStatus(row.getStatus());
-                tblPengajuan.refresh();
+                tblKelolaPengajuan.refresh();
             } else {
                 masterData.add(row);
             }

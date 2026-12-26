@@ -21,6 +21,7 @@ public class SidebarController {
     @FXML private Button btnMenuAsset;
     @FXML private Button btnMenuRuangan;
     @FXML private Button btnMenuKelolaPengajuan;
+    @FXML private Button btnMenuPengajuan;
     @FXML private Button btnMenuPengguna;
     @FXML private Button btnMenuLaporan;
 
@@ -56,18 +57,18 @@ public class SidebarController {
                 visibilitySet(btnMenuResiko, true);
                 visibilitySet(btnMenuAsset, true);
                 visibilitySet(btnMenuRuangan, true);
-                visibilitySet(btnMenuKelolaPengajuan, true);
                 visibilitySet(btnMenuPengguna, true);
                 visibilitySet(btnMenuLaporan, true);
                 break;
             case "StaffRS":
                 visibilitySet(btnMenuRuangan, true);
                 visibilitySet(btnMenuAsset, true);
-                visibilitySet(btnMenuKelolaPengajuan, true);
+                visibilitySet(btnMenuPengajuan, true);
                 break;
             case "Teknisi":
                 visibilitySet(btnMenuRuangan, true);
                 visibilitySet(btnMenuAsset, true);
+                visibilitySet(btnMenuKelolaPengajuan, true);
                 break;
             case "Manajemen":
                 visibilitySet(btnMenuLaporan, true);
@@ -106,8 +107,14 @@ public class SidebarController {
     }
 
     @FXML
-    void handleMenuKelolaPengajuan(ActionEvent event) {
+    void handleMenuPengajuan(ActionEvent event) {
         loadPage("PengajuanPage");
+        setActiveMenu(btnMenuPengajuan);
+    }
+
+      @FXML
+    void handleMenuKelolaPengajuan(ActionEvent event) {
+        loadPage("KelolaPengajuanPage");
         setActiveMenu(btnMenuKelolaPengajuan);
     }
 
