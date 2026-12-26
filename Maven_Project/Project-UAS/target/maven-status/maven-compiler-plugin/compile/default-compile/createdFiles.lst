@@ -8,11 +8,14 @@ com/simafars/controller/UserController$1.class
 com/simafars/controller/AssetController.class
 com/simafars/controller/PengajuanController$1.class
 com/simafars/controller/RuanganController$RuanganRow.class
+com/simafars/controller/KelolaPengajuanController.class
 com/simafars/controller/DashboardController$PengajuanRow.class
 com/simafars/controller/RuanganController$1.class
 com/simafars/controller/PengajuanController.class
+com/simafars/controller/KelolaPengajuanController$PengajuanRow.class
 com/simafars/MainApp.class
 com/simafars/controller/UserController$UserRow.class
 com/simafars/controller/DashboardController.class
 com/simafars/controller/LoginController.class
+com/simafars/controller/KelolaPengajuanController$1.class
 com/simafars/controller/RuanganController.class

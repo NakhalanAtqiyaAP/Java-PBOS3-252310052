@@ -49,6 +49,7 @@ public class SidebarController {
         visibilitySet(btnMenuAsset, false);
         visibilitySet(btnMenuRuangan, false);
         visibilitySet(btnMenuKelolaPengajuan, false);
+        visibilitySet(btnMenuPengajuan, false);
         visibilitySet(btnMenuPengguna, false);
         visibilitySet(btnMenuLaporan, false);
 
@@ -87,7 +88,7 @@ public class SidebarController {
         Button[] allButtons = {
             btnMenuDashboard, btnMenuResiko,
             btnMenuAsset, btnMenuRuangan, btnMenuKelolaPengajuan,
-            btnMenuPengguna, btnMenuLaporan
+            btnMenuPengajuan, btnMenuPengguna, btnMenuLaporan
         };
         for (Button btn : allButtons) {
             btn.setStyle("-fx-background-color: transparent; -fx-background-radius: 6px;");
