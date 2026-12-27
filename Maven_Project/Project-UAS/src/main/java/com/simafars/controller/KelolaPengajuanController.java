@@ -43,6 +43,7 @@ public class KelolaPengajuanController {
     @FXML private TableColumn<PengajuanRow, String> colRuangan;
     @FXML private TableColumn<PengajuanRow, String> colUrgensi;
     @FXML private TableColumn<PengajuanRow, String> colStatus;
+    @FXML private TableColumn<PengajuanRow, String> colUser;
 
     @FXML private Label lblTitle;
     @FXML private Label lblUserInfo;
