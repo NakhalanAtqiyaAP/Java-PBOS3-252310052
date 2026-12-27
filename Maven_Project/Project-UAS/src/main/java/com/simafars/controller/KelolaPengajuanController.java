@@ -35,24 +35,24 @@ public class KelolaPengajuanController {
     @FXML private ComboBox<String> cbAsset;
     @FXML private ComboBox<String> cbRuangan;
 
-    @FXML private TableColumn<PengajuanRow, Void> colAksi;
-    @FXML private TableColumn<PengajuanRow, String> colId;
-    @FXML private TableColumn<PengajuanRow, String> colPengajuan;
-    @FXML private TableColumn<PengajuanRow, String> colDeskripsi;
-    @FXML private TableColumn<PengajuanRow, String> colAsset;
-    @FXML private TableColumn<PengajuanRow, String> colDokumentasi;
-    @FXML private TableColumn<PengajuanRow, String> colRuangan;
-    @FXML private TableColumn<PengajuanRow, String> colUrgensi;
-    @FXML private TableColumn<PengajuanRow, String> colStatus;
-    @FXML private TableColumn<PengajuanRow, String> colUser;
+    @FXML private TableColumn<KelolaPengajuanRow, Void> colAksi;
+    @FXML private TableColumn<KelolaPengajuanRow, String> colId;
+    @FXML private TableColumn<KelolaPengajuanRow, String> colPengajuan;
+    @FXML private TableColumn<KelolaPengajuanRow, String> colDeskripsi;
+    @FXML private TableColumn<KelolaPengajuanRow, String> colAsset;
+    @FXML private TableColumn<KelolaPengajuanRow, String> colDokumentasi;
+    @FXML private TableColumn<KelolaPengajuanRow, String> colRuangan;
+    @FXML private TableColumn<KelolaPengajuanRow, String> colUrgensi;
+    @FXML private TableColumn<KelolaPengajuanRow, String> colStatus;
+    @FXML private TableColumn<KelolaPengajuanRow, String> colUser;
 
     @FXML private Label lblTitle;
     @FXML private Label lblUserInfo;
-    @FXML private TableView<PengajuanRow> tblKelolaPengajuan;
+    @FXML private TableView<KelolaPengajuanRow> tblKelolaPengajuan;
     @FXML private TextField txtSearch;
 
-    private final ObservableList<PengajuanRow> masterData = FXCollections.observableArrayList();
-    private FilteredList<PengajuanRow> filteredData;
+    private final ObservableList<KelolaPengajuanRow> masterData = FXCollections.observableArrayList();
+    private FilteredList<KelolaPengajuanRow> filteredData;
     private boolean canManage;
 
     private static final DateTimeFormatter LOG_FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
@@ -103,7 +103,7 @@ public class KelolaPengajuanController {
 
     private void setupRowClick() {
         tblKelolaPengajuan.setRowFactory(tv -> {
-            TableRow<PengajuanRow> row = new TableRow<>();
+            TableRow<KelolaPengajuanRow> row = new TableRow<>();
             row.setOnMouseClicked(event -> {
                 if (!row.isEmpty() && event.getClickCount() == 2) {
                     showDetailModal(row.getItem());
@@ -113,7 +113,7 @@ public class KelolaPengajuanController {
         });
     }
 
-    private void showDetailModal(PengajuanRow pengajuan) {
+    private void showDetailModal(KelolaPengajuanRow pengajuan) {
         Dialog<Void> dialog = new Dialog<>();
 
 
@@ -168,14 +168,14 @@ public class KelolaPengajuanController {
     }
 
     private void loadData() {
-        PengajuanRow p1 = new PengajuanRow(
+        KelolaPengajuanRow p1 = new KelolaPengajuanRow(
             "PGJ-001", "Perbaikan Sterilizer", "Sterilizer Model X tidak mencapai suhu optimal",
             "Ruang Sterilisasi", "Alat Sterilisasi", "sterilizer_error.jpg", "Tinggi", "Menunggu", "admin",
             "-", "-"
         );
         p1.addRiwayat("27-12-2026 08:30 | admin | Pengajuan dibuat (Status: Menunggu)");
 
-        PengajuanRow p2 = new PengajuanRow(
+        KelolaPengajuanRow p2 = new KelolaPengajuanRow(
             "PGJ-002", "Servis AC Ruang Operasi", "AC Unit Model Y bocor air ke lantai",
             "Ruang Operasi 1", "Fasilitas HVAC", "ac_bocor.jpg", "Sedang", "Diproses", "staff1, admin",
             "Saluran pembuangan kondensat tersumbat lumut.", "Sedang dilakukan pembersihan pipa drainase."
@@ -183,7 +183,7 @@ public class KelolaPengajuanController {
         p2.addRiwayat("26-12-2026 10:15 | staff1 | Pengajuan dibuat (Status: Menunggu)");
         p2.addRiwayat("26-12-2026 13:00 | teknisi | Status diubah ke Diproses, pemeriksaan awal dicatat.");
 
-        PengajuanRow p3 = new PengajuanRow(
+        KelolaPengajuanRow p3 = new KelolaPengajuanRow(
             "PGJ-003", "Cek Ventilator", "Ventilator Model Z layar berkedip",
             "ICU - Lantai 2", "Alat Medis", "ventilator_icu.png", "Kritis", "Selesai", "admin",
             "Konektor daya internal longgar.", "Kabel daya diganti dan unit lolos uji kalibrasi."
@@ -262,7 +262,7 @@ public class KelolaPengajuanController {
                     }
                     int index = getIndex();
                     if (index >= 0 && index < getTableView().getItems().size()) {
-                        PengajuanRow row = getTableView().getItems().get(index);
+                        KelolaPengajuanRow row = getTableView().getItems().get(index);
                         String statusLama = row.getStatus();
                         if (!newVal.equals(statusLama)) {
                             row.setStatus(newVal);
@@ -274,7 +274,7 @@ public class KelolaPengajuanController {
                 });
 
                 btnCatat.setOnAction(event -> {
-                    PengajuanRow row = getTableView().getItems().get(getIndex());
+                    KelolaPengajuanRow row = getTableView().getItems().get(getIndex());
                     openFormFollowUp(row);
                 });
             }
@@ -303,7 +303,7 @@ public class KelolaPengajuanController {
                 if (empty) {
                     setGraphic(null);
                 } else {
-                    PengajuanRow row = getTableView().getItems().get(getIndex());
+                    KelolaPengajuanRow row = getTableView().getItems().get(getIndex());
                     isUpdating = true;
                     cbStatusAksi.setValue(row.getStatus());
                     applyStatusStyle(row.getStatus());
@@ -314,7 +314,7 @@ public class KelolaPengajuanController {
         });
     }
 
-    private void openFormFollowUp(PengajuanRow row) {
+    private void openFormFollowUp(KelolaPengajuanRow row) {
         Dialog<ButtonType> dialog = new Dialog<>();
 
         // Fungsi mengidentifikasi modal sebagai modal window dari aplikasi utama
@@ -372,7 +372,7 @@ public class KelolaPengajuanController {
         return LocalDateTime.now().format(LOG_FORMAT) + " | " + user + " | " + pesan;
     }
 
-    public static class PengajuanRow {
+    public static class KelolaPengajuanRow {
         private final String id;
         private String pengajuan;
         private String deskripsi;
@@ -386,7 +386,7 @@ public class KelolaPengajuanController {
         private String tindakanPemeliharaan;
         private final List<String> riwayat = new ArrayList<>();
 
-        public PengajuanRow(String id, String pengajuan, String deskripsi, String ruangan,
+        public KelolaPengajuanRow(String id, String pengajuan, String deskripsi, String ruangan,
                             String asset, String dokumentasi, String urgensi, String status,
                             String aksesUser, String hasilPemeriksaan, String tindakanPemeliharaan) {
             this.id = id;
