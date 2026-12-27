@@ -357,7 +357,7 @@ public class KelolaPengajuanController {
             String tindakanBaru = taTindakan.getText().trim().isEmpty() ? "-" : taTindakan.getText().trim();
             String statusBaru = formStatus.getValue();
 
-            row.setresult(hasilBaru);
+            row.setResult(hasilBaru);
             row.setTindakanPemeliharaan(tindakanBaru);
             row.setStatus(statusBaru);
             row.addRiwayat(formatLog(
@@ -420,7 +420,7 @@ public class KelolaPengajuanController {
         public String getAksesUser() { return aksesUser; }
         public void setAksesUser(String aksesUser) { this.aksesUser = aksesUser; }
         public String getResult() { return result; }
-        public void setresult(String result) { this.result = result; }
+        public void setResult(String result) { this.result = result; }
         public String getTindakanPemeliharaan() { return tindakanPemeliharaan; }
         public void setTindakanPemeliharaan(String tindakanPemeliharaan) { this.tindakanPemeliharaan = tindakanPemeliharaan; }
 
