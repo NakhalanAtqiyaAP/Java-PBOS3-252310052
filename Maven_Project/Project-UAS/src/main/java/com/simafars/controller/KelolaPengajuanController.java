@@ -142,7 +142,7 @@ public class KelolaPengajuanController {
         grid.addRow(r++, new Label("Status:"), new Label(pengajuan.getStatus()));
         grid.addRow(r++, new Label("Pengaju / Akses:"), new Label(pengajuan.getAksesUser()));
 
-        TextArea taHasil = new TextArea(pengajuan.getresult());
+        TextArea taHasil = new TextArea(pengajuan.getResult());
         taHasil.setEditable(false);
         taHasil.setWrapText(true);
         taHasil.setPrefRowCount(2);
@@ -335,7 +335,7 @@ public class KelolaPengajuanController {
         ComboBox<String> formStatus = new ComboBox<>(listStatus);
         formStatus.setValue(row.getStatus());
 
-        TextArea taHasil = new TextArea("-".equals(row.getresult()) ? "" : row.getresult());
+        TextArea taHasil = new TextArea("-".equals(row.getResult()) ? "" : row.getResult());
         taHasil.setPromptText("Tuliskan temuan atau hasil pemeriksaan teknisi...");
         taHasil.setPrefRowCount(3);
         taHasil.setWrapText(true);
@@ -419,7 +419,7 @@ public class KelolaPengajuanController {
         public void setStatus(String status) { this.status = status; }
         public String getAksesUser() { return aksesUser; }
         public void setAksesUser(String aksesUser) { this.aksesUser = aksesUser; }
-        public String getresult() { return result; }
+        public String getResult() { return result; }
         public void setresult(String result) { this.result = result; }
         public String getTindakanPemeliharaan() { return tindakanPemeliharaan; }
         public void setTindakanPemeliharaan(String tindakanPemeliharaan) { this.tindakanPemeliharaan = tindakanPemeliharaan; }
