@@ -318,8 +318,8 @@ public class KelolaPengajuanController {
         Dialog<ButtonType> dialog = new Dialog<>();
 
         // Fungsi mengidentifikasi modal sebagai modal window dari aplikasi utama
-        dialog.initOwner(tblKelolaPengajuan.getScene().getWindow());
-        dialog.initModality(Modality.WINDOW_MODAL);
+        // dialog.initOwner(tblKelolaPengajuan.getScene().getWindow());
+        // dialog.initModality(Modality.WINDOW_MODAL);
 
         dialog.setTitle("Catat Pemeriksaan & Pemeliharaan - " + row.getId());
         dialog.setHeaderText(row.getPengajuan() + " (" + row.getRuangan() + ")");

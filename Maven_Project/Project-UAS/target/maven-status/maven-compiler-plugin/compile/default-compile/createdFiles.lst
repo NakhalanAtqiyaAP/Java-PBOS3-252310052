@@ -1,4 +1,5 @@
 com/simafars/controller/AssetController$AssetRow.class
+com/simafars/controller/KelolaPengajuanController$KelolaPengajuanRow.class
 com/simafars/controller/AssetController$1.class
 com/simafars/controller/PengajuanController$PengajuanRow.class
 com/simafars/Launcher.class
@@ -12,7 +13,6 @@ com/simafars/controller/KelolaPengajuanController.class
 com/simafars/controller/DashboardController$PengajuanRow.class
 com/simafars/controller/RuanganController$1.class
 com/simafars/controller/PengajuanController.class
-com/simafars/controller/KelolaPengajuanController$PengajuanRow.class
 com/simafars/MainApp.class
 com/simafars/controller/UserController$UserRow.class
 com/simafars/controller/DashboardController.class
