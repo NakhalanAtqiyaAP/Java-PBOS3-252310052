@@ -95,6 +95,7 @@ public class KelolaPengajuanController {
         colAsset.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getAsset()));
         colDokumentasi.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getDokumentasi()));
         colUrgensi.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getUrgensi()));
+        colUser.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getAksesUser()));
         colStatus.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getStatus()));
     }
 
