@@ -1,17 +1,18 @@
 package com.simafars.controller;
 
-import java.io.File;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
@@ -26,7 +27,6 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-import javafx.stage.FileChooser;
 
 public class KelolaPengajuanController {
 
@@ -54,6 +54,8 @@ public class KelolaPengajuanController {
     private FilteredList<PengajuanRow> filteredData;
     private boolean canManage;
 
+    private static final DateTimeFormatter LOG_FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+
     private final ObservableList<String> listUrgensi = FXCollections.observableArrayList(
         "Rendah", "Sedang", "Tinggi", "Kritis"
     );
@@ -70,12 +72,10 @@ public class KelolaPengajuanController {
     @FXML
     public void initialize() {
         String role = SidebarController.currentRole;
-        canManage = "Administrator".equalsIgnoreCase(role) || "Staffrs".equalsIgnoreCase(role);
+        canManage = "Administrator".equalsIgnoreCase(role) || "Staffrs".equalsIgnoreCase(role)
+            || "Teknisi".equalsIgnoreCase(role);
 
         lblUserInfo.setText(SidebarController.currentUsername + " - " + SidebarController.currentRole);
-
-        // Semua user yang boleh mengajukan tetap bisa melihat tombol tambah pengajuan
-        // Kolom aksi (Edit/Ubah Status) hanya untuk Administrator atau Staffrs
         colAksi.setVisible(canManage);
 
         setupColumn();
@@ -123,45 +123,73 @@ public class KelolaPengajuanController {
         grid.setVgap(10);
         grid.setPadding(new Insets(20, 24, 12, 24));
 
-        int rowIndex = 0;
-        grid.addRow(rowIndex++, new Label("ID Pengajuan:"), new Label(pengajuan.getId()));
-        grid.addRow(rowIndex++, new Label("Judul Pengajuan:"), new Label(pengajuan.getPengajuan()));
-        grid.addRow(rowIndex++, new Label("Deskripsi:"), new Label(pengajuan.getDeskripsi()));
-        grid.addRow(rowIndex++, new Label("Ruangan:"), new Label(pengajuan.getRuangan()));
-        grid.addRow(rowIndex++, new Label("Aset:"), new Label(pengajuan.getAsset()));
-        grid.addRow(rowIndex++, new Label("Dokumentasi:"), new Label(pengajuan.getDokumentasi()));
-        grid.addRow(rowIndex++, new Label("Urgensi:"), new Label(pengajuan.getUrgensi()));
-        grid.addRow(rowIndex++, new Label("Status:"), new Label(pengajuan.getStatus()));
-        grid.addRow(rowIndex++, new Label("Pengaju / Akses:"), new Label(pengajuan.getAksesUser()));
+        int r = 0;
+        grid.addRow(r++, new Label("ID Pengajuan:"), new Label(pengajuan.getId()));
+        grid.addRow(r++, new Label("Judul Pengajuan:"), new Label(pengajuan.getPengajuan()));
+
+        Label lblDeskripsi = new Label(pengajuan.getDeskripsi());
+        lblDeskripsi.setWrapText(true);
+        lblDeskripsi.setMaxWidth(340);
+        grid.addRow(r++, new Label("Deskripsi Masalah:"), lblDeskripsi);
+
+        grid.addRow(r++, new Label("Ruangan:"), new Label(pengajuan.getRuangan()));
+        grid.addRow(r++, new Label("Aset:"), new Label(pengajuan.getAsset()));
+        grid.addRow(r++, new Label("Dokumentasi:"), new Label(pengajuan.getDokumentasi()));
+        grid.addRow(r++, new Label("Urgensi:"), new Label(pengajuan.getUrgensi()));
+        grid.addRow(r++, new Label("Status:"), new Label(pengajuan.getStatus()));
+        grid.addRow(r++, new Label("Pengaju / Akses:"), new Label(pengajuan.getAksesUser()));
+
+        TextArea taHasil = new TextArea(pengajuan.getHasilPemeriksaan());
+        taHasil.setEditable(false);
+        taHasil.setWrapText(true);
+        taHasil.setPrefRowCount(2);
+        taHasil.setPrefWidth(340);
+        grid.addRow(r++, new Label("Hasil Pemeriksaan:"), taHasil);
+
+        TextArea taTindakan = new TextArea(pengajuan.getTindakanPemeliharaan());
+        taTindakan.setEditable(false);
+        taTindakan.setWrapText(true);
+        taTindakan.setPrefRowCount(2);
+        taTindakan.setPrefWidth(340);
+        grid.addRow(r++, new Label("Tindakan Pemeliharaan:"), taTindakan);
+
+        TextArea taRiwayat = new TextArea(pengajuan.getRiwayatText());
+        taRiwayat.setEditable(false);
+        taRiwayat.setWrapText(true);
+        taRiwayat.setPrefRowCount(4);
+        taRiwayat.setPrefWidth(340);
+        grid.addRow(r++, new Label("Riwayat Pemeliharaan:"), taRiwayat);
 
         dialog.getDialogPane().setContent(grid);
         dialog.showAndWait();
     }
 
     private void loadData() {
-        masterData.addAll(
-            new PengajuanRow("PGJ-001", "Perbaikan Sterilizer", "Sterilizer Model X tidak mencapai suhu optimal", "Ruang Sterilisasi", "Alat Sterilisasi", "sterilizer_error.jpg", "Tinggi", "Menunggu", "admin"),
-            new PengajuanRow("PGJ-002", "Servis AC Ruang Operasi", "AC Unit Model Y bocor air ke lantai", "Ruang Operasi 1", "Fasilitas HVAC", "ac_bocor.jpg", "Sedang", "Diproses", "staff1, admin"),
-            new PengajuanRow("PGJ-003", "Cek Ventilator", "Ventilator Model Z layar berkedip", "ICU - Lantai 2", "Alat Medis", "ventilator_icu.png", "Kritis", "Selesai", "admin")
+        PengajuanRow p1 = new PengajuanRow(
+            "PGJ-001", "Perbaikan Sterilizer", "Sterilizer Model X tidak mencapai suhu optimal",
+            "Ruang Sterilisasi", "Alat Sterilisasi", "sterilizer_error.jpg", "Tinggi", "Menunggu", "admin",
+            "-", "-"
         );
+        p1.addRiwayat("27-12-2026 08:30 | admin | Pengajuan dibuat (Status: Menunggu)");
+
+        PengajuanRow p2 = new PengajuanRow(
+            "PGJ-002", "Servis AC Ruang Operasi", "AC Unit Model Y bocor air ke lantai",
+            "Ruang Operasi 1", "Fasilitas HVAC", "ac_bocor.jpg", "Sedang", "Diproses", "staff1, admin",
+            "Saluran pembuangan kondensat tersumbat lumut.", "Sedang dilakukan pembersihan pipa drainase."
+        );
+        p2.addRiwayat("26-12-2026 10:15 | staff1 | Pengajuan dibuat (Status: Menunggu)");
+        p2.addRiwayat("26-12-2026 13:00 | teknisi | Status diubah ke Diproses, pemeriksaan awal dicatat.");
+
+        PengajuanRow p3 = new PengajuanRow(
+            "PGJ-003", "Cek Ventilator", "Ventilator Model Z layar berkedip",
+            "ICU - Lantai 2", "Alat Medis", "ventilator_icu.png", "Kritis", "Selesai", "admin",
+            "Konektor daya internal longgar.", "Kabel daya diganti dan unit lolos uji kalibrasi."
+        );
+        p3.addRiwayat("25-12-2026 09:00 | admin | Pengajuan dibuat (Status: Menunggu)");
+        p3.addRiwayat("25-12-2026 11:20 | teknisi | Perbaikan selesai dan status diubah ke Selesai.");
+
+        masterData.addAll(p1, p2, p3);
     }
-
-    // private boolean canAccessPengajuan(PengajuanRow pengajuan) {
-    //     if (canManage) {
-    //         return true;
-    //     }
-    //     String currentUser = SidebarController.currentUsername == null
-    //         ? "" : SidebarController.currentUsername.trim().toLowerCase();
-    //     String akses = pengajuan.getAksesUser() == null
-    //         ? "" : pengajuan.getAksesUser().toLowerCase();
-
-    //     for (String u : akses.split(",")) {
-    //         if (u.trim().equals(currentUser) && !currentUser.isEmpty()) {
-    //             return true;
-    //         }
-    //     }
-    //     return false;
-    // }
 
     private void setupFilter() {
         cbRuangan.getItems().add("Semua Ruangan");
@@ -194,9 +222,6 @@ public class KelolaPengajuanController {
         String urgensi = cbUrgensi.getValue();
 
         filteredData.setPredicate(pengajuan -> {
-            // if (!canAccessPengajuan(pengajuan)) {
-            //     return false;
-            // }
             boolean matchSearch = keyword.isEmpty()
                 || pengajuan.getId().toLowerCase().contains(keyword)
                 || pengajuan.getPengajuan().toLowerCase().contains(keyword)
@@ -212,27 +237,42 @@ public class KelolaPengajuanController {
         });
     }
 
-       private void setupActionColumn() {
+    private void setupActionColumn() {
         colAksi.setCellFactory(param -> new TableCell<>() {
             private final ComboBox<String> cbStatusAksi = new ComboBox<>(listStatus);
-            private final HBox container = new HBox(cbStatusAksi);
+            private final Button btnCatat = new Button("Catat");
+            private final HBox container = new HBox(6, cbStatusAksi, btnCatat);
             private boolean isUpdating = false;
 
             {
                 container.setAlignment(Pos.CENTER);
-                cbStatusAksi.setPrefWidth(120);
+                cbStatusAksi.setPrefWidth(100);
+
+                btnCatat.setStyle(
+                    "-fx-background-color: #0e7490; -fx-text-fill: white; " +
+                    "-fx-background-radius: 5px; -fx-cursor: hand; -fx-font-size: 11px;"
+                );
 
                 cbStatusAksi.valueProperty().addListener((obs, oldVal, newVal) -> {
-                    if (isUpdating || newVal == null) {
+                    if (isUpdating || newVal == null || newVal.equals(oldVal)) {
                         return;
                     }
                     int index = getIndex();
                     if (index >= 0 && index < getTableView().getItems().size()) {
                         PengajuanRow row = getTableView().getItems().get(index);
-                        row.setStatus(newVal);
-                        applyStatusStyle(newVal);
-                        tblKelolaPengajuan.refresh();
+                        String statusLama = row.getStatus();
+                        if (!newVal.equals(statusLama)) {
+                            row.setStatus(newVal);
+                            row.addRiwayat(formatLog("Status diubah: " + statusLama + " -> " + newVal));
+                            applyStatusStyle(newVal);
+                            tblKelolaPengajuan.refresh();
+                        }
                     }
+                });
+
+                btnCatat.setOnAction(event -> {
+                    PengajuanRow row = getTableView().getItems().get(getIndex());
+                    openFormTindakLanjut(row);
                 });
             }
 
@@ -271,128 +311,57 @@ public class KelolaPengajuanController {
         });
     }
 
+    private void openFormTindakLanjut(PengajuanRow row) {
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Catat Pemeriksaan & Pemeliharaan - " + row.getId());
+        dialog.setHeaderText(row.getPengajuan() + " (" + row.getRuangan() + ")");
 
-    @FXML
-    void handleAddAsset(ActionEvent event) {
-        openFormPengajuan(null);
-    }
-
-    private void openFormPengajuan(PengajuanRow existing) {
-        boolean isEdit = existing != null;
-
-        Dialog<PengajuanRow> dialog = new Dialog<>();
-        dialog.setTitle(isEdit ? "Edit Pengajuan Perawatan" : "Buat Pengajuan Perawatan Baru");
-        dialog.setHeaderText(isEdit ? "Perbarui pengajuan " + existing.getId() : "Isi detail permasalahan aset atau ruangan");
-
-        ButtonType btnSimpanType = new ButtonType(isEdit ? "Simpan" : "Kirim Pengajuan", ButtonBar.ButtonData.OK_DONE);
-        dialog.getDialogPane().getButtonTypes().addAll(btnSimpanType, ButtonType.CANCEL);
+        ButtonType btnSimpan = new ButtonType("Simpan Catatan", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(btnSimpan, ButtonType.CANCEL);
 
         GridPane grid = new GridPane();
         grid.setHgap(12);
         grid.setVgap(10);
         grid.setPadding(new Insets(20, 20, 10, 20));
 
-        TextField tfId = new TextField(isEdit ? existing.getId() : generateNextId());
-        tfId.setDisable(true);
-
-        TextField tfJudul = new TextField(isEdit ? existing.getPengajuan() : "");
-        tfJudul.setPromptText("Contoh: AC Ruang Operasi Bocor");
-
-        TextArea taDeskripsi = new TextArea(isEdit ? existing.getDeskripsi() : "");
-        taDeskripsi.setPromptText("Jelaskan kronologi atau detail permasalahan...");
-        taDeskripsi.setPrefRowCount(3);
-        taDeskripsi.setWrapText(true);
-
-        ComboBox<String> formRuangan = new ComboBox<>(listRuangan);
-        ComboBox<String> formAsset = new ComboBox<>(listAsset);
-        ComboBox<String> formUrgensi = new ComboBox<>(listUrgensi);
         ComboBox<String> formStatus = new ComboBox<>(listStatus);
+        formStatus.setValue(row.getStatus());
 
-        formRuangan.setValue(isEdit ? existing.getRuangan() : listRuangan.get(0));
-        formAsset.setValue(isEdit ? existing.getAsset() : listAsset.get(0));
-        formUrgensi.setValue(isEdit ? existing.getUrgensi() : listUrgensi.get(1));
-        formStatus.setValue(isEdit ? existing.getStatus() : "Menunggu");
+        TextArea taHasil = new TextArea("-".equals(row.getHasilPemeriksaan()) ? "" : row.getHasilPemeriksaan());
+        taHasil.setPromptText("Tuliskan temuan atau hasil pemeriksaan teknisi...");
+        taHasil.setPrefRowCount(3);
+        taHasil.setWrapText(true);
 
-        TextField tfDokumentasi = new TextField(isEdit ? existing.getDokumentasi() : "");
-        tfDokumentasi.setPromptText("Belum ada file dipilih");
-        tfDokumentasi.setEditable(false);
+        TextArea taTindakan = new TextArea("-".equals(row.getTindakanPemeliharaan()) ? "" : row.getTindakanPemeliharaan());
+        taTindakan.setPromptText("Tuliskan tindakan perbaikan atau pemeliharaan yang dilakukan...");
+        taTindakan.setPrefRowCount(3);
+        taTindakan.setWrapText(true);
 
-        Button btnPilihFile = new Button("Pilih File");
-        btnPilihFile.setOnAction(e -> {
-            FileChooser fileChooser = new FileChooser();
-            fileChooser.setTitle("Pilih Dokumentasi Permasalahan");
-            fileChooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Gambar / Dokumen", "*.png", "*.jpg", "*.jpeg", "*.pdf")
-            );
-            File selectedFile = fileChooser.showOpenDialog(dialog.getDialogPane().getScene().getWindow());
-            if (selectedFile != null) {
-                tfDokumentasi.setText(selectedFile.getName());
-            }
-        });
-
-        HBox dokBox = new HBox(8, tfDokumentasi, btnPilihFile);
-        dokBox.setAlignment(Pos.CENTER_LEFT);
-
-        int r = 0;
-        grid.addRow(r++, new Label("ID Pengajuan:"), tfId);
-        grid.addRow(r++, new Label("Judul Pengajuan:"), tfJudul);
-        grid.addRow(r++, new Label("Ruangan:"), formRuangan);
-        grid.addRow(r++, new Label("Aset:"), formAsset);
-        grid.addRow(r++, new Label("Urgensi:"), formUrgensi);
-        grid.addRow(r++, new Label("Deskripsi Masalah:"), taDeskripsi);
-        grid.addRow(r++, new Label("Dokumentasi:"), dokBox);
-        if (isEdit && canManage) {
-            grid.addRow(r++, new Label("Status:"), formStatus);
-        }
+        grid.addRow(0, new Label("Status:"), formStatus);
+        grid.addRow(1, new Label("Hasil Pemeriksaan:"), taHasil);
+        grid.addRow(2, new Label("Tindakan Pemeliharaan:"), taTindakan);
 
         dialog.getDialogPane().setContent(grid);
 
-        dialog.setResultConverter(btn -> {
-            if (btn == btnSimpanType) {
-                if (tfJudul.getText().trim().isEmpty() || taDeskripsi.getText().trim().isEmpty()) {
-                    Alert alert = new Alert(Alert.AlertType.WARNING, "Judul dan deskripsi permasalahan tidak boleh kosong!");
-                    alert.showAndWait();
-                    return null;
-                }
-                String docValue = tfDokumentasi.getText().trim().isEmpty()
-                    ? "-" : tfDokumentasi.getText().trim();
-                String pengaju = isEdit ? existing.getAksesUser()
-                    : (SidebarController.currentUsername == null ? "user" : SidebarController.currentUsername);
+        Optional<ButtonType> result = dialog.showAndWait();
+        if (result.isPresent() && result.get() == btnSimpan) {
+            String hasilBaru = taHasil.getText().trim().isEmpty() ? "-" : taHasil.getText().trim();
+            String tindakanBaru = taTindakan.getText().trim().isEmpty() ? "-" : taTindakan.getText().trim();
+            String statusBaru = formStatus.getValue();
 
-                return new PengajuanRow(
-                    tfId.getText().trim(),
-                    tfJudul.getText().trim(),
-                    taDeskripsi.getText().trim(),
-                    formRuangan.getValue(),
-                    formAsset.getValue(),
-                    docValue,
-                    formUrgensi.getValue(),
-                    isEdit ? formStatus.getValue() : "Menunggu",
-                    pengaju
-                );
-            }
-            return null;
-        });
-
-        Optional<PengajuanRow> hasil = dialog.showAndWait();
-        hasil.ifPresent(row -> {
-            if (isEdit) {
-                existing.setPengajuan(row.getPengajuan());
-                existing.setDeskripsi(row.getDeskripsi());
-                existing.setRuangan(row.getRuangan());
-                existing.setAsset(row.getAsset());
-                existing.setDokumentasi(row.getDokumentasi());
-                existing.setUrgensi(row.getUrgensi());
-                existing.setStatus(row.getStatus());
-                tblKelolaPengajuan.refresh();
-            } else {
-                masterData.add(row);
-            }
-        });
+            row.setHasilPemeriksaan(hasilBaru);
+            row.setTindakanPemeliharaan(tindakanBaru);
+            row.setStatus(statusBaru);
+            row.addRiwayat(formatLog(
+                "Status: " + statusBaru + " | Hasil: " + hasilBaru + " | Tindakan: " + tindakanBaru
+            ));
+            tblKelolaPengajuan.refresh();
+        }
     }
 
-    private String generateNextId() {
-        return String.format("PGJ-%03d", masterData.size() + 1);
+    private String formatLog(String pesan) {
+        String user = SidebarController.currentUsername == null ? "user" : SidebarController.currentUsername;
+        return LocalDateTime.now().format(LOG_FORMAT) + " | " + user + " | " + pesan;
     }
 
     public static class PengajuanRow {
@@ -405,9 +374,13 @@ public class KelolaPengajuanController {
         private String urgensi;
         private String status;
         private String aksesUser;
+        private String hasilPemeriksaan;
+        private String tindakanPemeliharaan;
+        private final List<String> riwayat = new ArrayList<>();
 
         public PengajuanRow(String id, String pengajuan, String deskripsi, String ruangan,
-                            String asset, String dokumentasi, String urgensi, String status, String aksesUser) {
+                            String asset, String dokumentasi, String urgensi, String status,
+                            String aksesUser, String hasilPemeriksaan, String tindakanPemeliharaan) {
             this.id = id;
             this.pengajuan = pengajuan;
             this.deskripsi = deskripsi;
@@ -417,6 +390,8 @@ public class KelolaPengajuanController {
             this.urgensi = urgensi;
             this.status = status;
             this.aksesUser = aksesUser;
+            this.hasilPemeriksaan = hasilPemeriksaan;
+            this.tindakanPemeliharaan = tindakanPemeliharaan;
         }
 
         public String getId() { return id; }
@@ -436,5 +411,15 @@ public class KelolaPengajuanController {
         public void setStatus(String status) { this.status = status; }
         public String getAksesUser() { return aksesUser; }
         public void setAksesUser(String aksesUser) { this.aksesUser = aksesUser; }
+        public String getHasilPemeriksaan() { return hasilPemeriksaan; }
+        public void setHasilPemeriksaan(String hasilPemeriksaan) { this.hasilPemeriksaan = hasilPemeriksaan; }
+        public String getTindakanPemeliharaan() { return tindakanPemeliharaan; }
+        public void setTindakanPemeliharaan(String tindakanPemeliharaan) { this.tindakanPemeliharaan = tindakanPemeliharaan; }
+
+        public List<String> getRiwayat() { return riwayat; }
+        public void addRiwayat(String log) { this.riwayat.add(log); }
+        public String getRiwayatText() {
+            return riwayat.isEmpty() ? "Belum ada riwayat." : String.join("\n", riwayat);
+        }
     }
 }
