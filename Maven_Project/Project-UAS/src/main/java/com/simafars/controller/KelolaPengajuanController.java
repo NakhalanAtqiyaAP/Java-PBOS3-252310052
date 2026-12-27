@@ -212,36 +212,46 @@ public class KelolaPengajuanController {
         });
     }
 
-    private void setupActionColumn() {
+       private void setupActionColumn() {
         colAksi.setCellFactory(param -> new TableCell<>() {
-            // private final Button btnEdit = new Button("Edit");
-            private final Button btnStatus = new Button("Proses");
-            // private final HBox container = new HBox(6, btnEdit, btnStatus);
-             private final HBox container = new HBox(6, btnStatus);
+            private final ComboBox<String> cbStatusAksi = new ComboBox<>(listStatus);
+            private final HBox container = new HBox(cbStatusAksi);
+            private boolean isUpdating = false;
 
             {
                 container.setAlignment(Pos.CENTER);
-                // btnEdit.setStyle(
-                //     "-fx-background-color: #0e7490; -fx-text-fill: white; " +
-                //     "-fx-background-radius: 5px; -fx-cursor: hand; -fx-font-size: 11px;"
-                // );
+                cbStatusAksi.setPrefWidth(120);
 
-                // btnEdit.setOnAction(event -> {
-                //     PengajuanRow row = getTableView().getItems().get(getIndex());
-                //     openFormPengajuan(row);
-                // });
-
-                btnStatus.setOnAction(event -> {
-                    PengajuanRow row = getTableView().getItems().get(getIndex());
-                    if ("Menunggu".equalsIgnoreCase(row.getStatus())) {
-                        row.setStatus("Diproses");
-                    } else if ("Diproses".equalsIgnoreCase(row.getStatus())) {
-                        row.setStatus("Selesai");
-                    } else {
-                        row.setStatus("Menunggu");
+                cbStatusAksi.valueProperty().addListener((obs, oldVal, newVal) -> {
+                    if (isUpdating || newVal == null) {
+                        return;
                     }
-                    tblKelolaPengajuan.refresh();
+                    int index = getIndex();
+                    if (index >= 0 && index < getTableView().getItems().size()) {
+                        PengajuanRow row = getTableView().getItems().get(index);
+                        row.setStatus(newVal);
+                        applyStatusStyle(newVal);
+                        tblKelolaPengajuan.refresh();
+                    }
                 });
+            }
+
+            private void applyStatusStyle(String status) {
+                String warna;
+                if ("Diproses".equalsIgnoreCase(status)) {
+                    warna = "#d97706";
+                } else if ("Selesai".equalsIgnoreCase(status)) {
+                    warna = "#16a34a";
+                } else if ("Ditolak".equalsIgnoreCase(status)) {
+                    warna = "#ef4444";
+                } else {
+                    warna = "#64748b";
+                }
+                cbStatusAksi.setStyle(
+                    "-fx-background-color: " + warna + "; " +
+                    "-fx-background-radius: 5px; -fx-cursor: hand; -fx-font-size: 11px; " +
+                    "-fx-mark-color: white;"
+                );
             }
 
             @Override
@@ -251,30 +261,16 @@ public class KelolaPengajuanController {
                     setGraphic(null);
                 } else {
                     PengajuanRow row = getTableView().getItems().get(getIndex());
-                    if ("Menunggu".equalsIgnoreCase(row.getStatus())) {
-                        btnStatus.setText("Proses");
-                        btnStatus.setStyle(
-                            "-fx-background-color: #d97706; -fx-text-fill: white; " +
-                            "-fx-background-radius: 5px; -fx-cursor: hand; -fx-font-size: 11px;"
-                        );
-                    } else if ("Diproses".equalsIgnoreCase(row.getStatus())) {
-                        btnStatus.setText("Selesaikan");
-                        btnStatus.setStyle(
-                            "-fx-background-color: #16a34a; -fx-text-fill: white; " +
-                            "-fx-background-radius: 5px; -fx-cursor: hand; -fx-font-size: 11px;"
-                        );
-                    } else {
-                        btnStatus.setText("Reset");
-                        btnStatus.setStyle(
-                            "-fx-background-color: #64748b; -fx-text-fill: white; " +
-                            "-fx-background-radius: 5px; -fx-cursor: hand; -fx-font-size: 11px;"
-                        );
-                    }
+                    isUpdating = true;
+                    cbStatusAksi.setValue(row.getStatus());
+                    applyStatusStyle(row.getStatus());
+                    isUpdating = false;
                     setGraphic(container);
                 }
             }
         });
     }
+
 
     @FXML
     void handleAddAsset(ActionEvent event) {
