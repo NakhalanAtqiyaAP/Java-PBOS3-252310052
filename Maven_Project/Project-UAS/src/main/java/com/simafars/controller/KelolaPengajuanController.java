@@ -142,7 +142,7 @@ public class KelolaPengajuanController {
         grid.addRow(r++, new Label("Status:"), new Label(pengajuan.getStatus()));
         grid.addRow(r++, new Label("Pengaju / Akses:"), new Label(pengajuan.getAksesUser()));
 
-        TextArea taHasil = new TextArea(pengajuan.getHasilPemeriksaan());
+        TextArea taHasil = new TextArea(pengajuan.getresult());
         taHasil.setEditable(false);
         taHasil.setWrapText(true);
         taHasil.setPrefRowCount(2);
@@ -335,7 +335,7 @@ public class KelolaPengajuanController {
         ComboBox<String> formStatus = new ComboBox<>(listStatus);
         formStatus.setValue(row.getStatus());
 
-        TextArea taHasil = new TextArea("-".equals(row.getHasilPemeriksaan()) ? "" : row.getHasilPemeriksaan());
+        TextArea taHasil = new TextArea("-".equals(row.getresult()) ? "" : row.getresult());
         taHasil.setPromptText("Tuliskan temuan atau hasil pemeriksaan teknisi...");
         taHasil.setPrefRowCount(3);
         taHasil.setWrapText(true);
@@ -357,7 +357,7 @@ public class KelolaPengajuanController {
             String tindakanBaru = taTindakan.getText().trim().isEmpty() ? "-" : taTindakan.getText().trim();
             String statusBaru = formStatus.getValue();
 
-            row.setHasilPemeriksaan(hasilBaru);
+            row.setresult(hasilBaru);
             row.setTindakanPemeliharaan(tindakanBaru);
             row.setStatus(statusBaru);
             row.addRiwayat(formatLog(
@@ -382,13 +382,13 @@ public class KelolaPengajuanController {
         private String urgensi;
         private String status;
         private String aksesUser;
-        private String hasilPemeriksaan;
+        private String result;
         private String tindakanPemeliharaan;
         private final List<String> riwayat = new ArrayList<>();
 
         public KelolaPengajuanRow(String id, String pengajuan, String deskripsi, String ruangan,
                             String asset, String dokumentasi, String urgensi, String status,
-                            String aksesUser, String hasilPemeriksaan, String tindakanPemeliharaan) {
+                            String aksesUser, String result, String tindakanPemeliharaan) {
             this.id = id;
             this.pengajuan = pengajuan;
             this.deskripsi = deskripsi;
@@ -398,7 +398,7 @@ public class KelolaPengajuanController {
             this.urgensi = urgensi;
             this.status = status;
             this.aksesUser = aksesUser;
-            this.hasilPemeriksaan = hasilPemeriksaan;
+            this.result = result;
             this.tindakanPemeliharaan = tindakanPemeliharaan;
         }
 
@@ -419,8 +419,8 @@ public class KelolaPengajuanController {
         public void setStatus(String status) { this.status = status; }
         public String getAksesUser() { return aksesUser; }
         public void setAksesUser(String aksesUser) { this.aksesUser = aksesUser; }
-        public String getHasilPemeriksaan() { return hasilPemeriksaan; }
-        public void setHasilPemeriksaan(String hasilPemeriksaan) { this.hasilPemeriksaan = hasilPemeriksaan; }
+        public String getresult() { return result; }
+        public void setresult(String result) { this.result = result; }
         public String getTindakanPemeliharaan() { return tindakanPemeliharaan; }
         public void setTindakanPemeliharaan(String tindakanPemeliharaan) { this.tindakanPemeliharaan = tindakanPemeliharaan; }
 
