@@ -25,11 +25,6 @@
                </font>
             </Label>
             <Region HBox.hgrow="ALWAYS" />
-            <Button fx:id="btnAddPengajuan" mnemonicParsing="false" onAction="#handleAddPengajuan" style="-fx-background-radius: 4px; -fx-background-color: #0e7490;" text="Tambah Pengajuan" textAlignment="CENTER" textFill="WHITE" HBox.hgrow="ALWAYS">
-               <HBox.margin>
-                  <Insets right="20.0" />
-               </HBox.margin>
-            </Button>
             <Label fx:id="lblUserInfo" text="User - Admin" textFill="#475569">
                <font>
                   <Font name="System Bold" size="13.0" />

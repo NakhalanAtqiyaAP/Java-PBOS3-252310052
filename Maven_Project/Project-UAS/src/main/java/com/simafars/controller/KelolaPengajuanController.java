@@ -30,7 +30,6 @@ import javafx.stage.FileChooser;
 
 public class KelolaPengajuanController {
 
-    @FXML private Button btnAddAsset;
     @FXML private ComboBox<String> cbUrgensi;
     @FXML private ComboBox<String> cbAsset;
     @FXML private ComboBox<String> cbRuangan;
@@ -76,8 +75,6 @@ public class KelolaPengajuanController {
 
         // Semua user yang boleh mengajukan tetap bisa melihat tombol tambah pengajuan
         // Kolom aksi (Edit/Ubah Status) hanya untuk Administrator atau Staffrs
-        btnAddAsset.setVisible(true);
-        btnAddAsset.setManaged(true);
         colAksi.setVisible(canManage);
 
         setupColumn();
