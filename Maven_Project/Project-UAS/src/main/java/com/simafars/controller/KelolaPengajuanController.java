@@ -27,6 +27,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.stage.Modality;
 
 public class KelolaPengajuanController {
 
@@ -114,6 +115,8 @@ public class KelolaPengajuanController {
 
     private void showDetailModal(PengajuanRow pengajuan) {
         Dialog<Void> dialog = new Dialog<>();
+
+
         dialog.setTitle("Detail Pengajuan - " + pengajuan.getId());
         dialog.setHeaderText(pengajuan.getPengajuan());
         dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
@@ -313,6 +316,11 @@ public class KelolaPengajuanController {
 
     private void openFormTindakLanjut(PengajuanRow row) {
         Dialog<ButtonType> dialog = new Dialog<>();
+
+        // Fungsi mengidentifikasi modal sebagai modal window dari aplikasi utama
+        dialog.initOwner(tblKelolaPengajuan.getScene().getWindow());
+        dialog.initModality(Modality.WINDOW_MODAL);
+
         dialog.setTitle("Catat Pemeriksaan & Pemeliharaan - " + row.getId());
         dialog.setHeaderText(row.getPengajuan() + " (" + row.getRuangan() + ")");
 
