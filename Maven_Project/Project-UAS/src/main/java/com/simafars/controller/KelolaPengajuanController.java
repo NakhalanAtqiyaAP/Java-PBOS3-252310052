@@ -275,7 +275,7 @@ public class KelolaPengajuanController {
 
                 btnCatat.setOnAction(event -> {
                     PengajuanRow row = getTableView().getItems().get(getIndex());
-                    openFormTindakLanjut(row);
+                    openFormFollowUp(row);
                 });
             }
 
@@ -314,7 +314,7 @@ public class KelolaPengajuanController {
         });
     }
 
-    private void openFormTindakLanjut(PengajuanRow row) {
+    private void openFormFollowUp(PengajuanRow row) {
         Dialog<ButtonType> dialog = new Dialog<>();
 
         // Fungsi mengidentifikasi modal sebagai modal window dari aplikasi utama
