@@ -143,11 +143,11 @@ public class SidebarController {
         setActiveMenu(btnMenuPengguna);
     }
 
-    @FXML
-    void handleMenuLaporan(ActionEvent event) {
-        setActiveMenu(btnMenuLaporan);
-        showInfo("Laporan");
-    }
+@FXML
+void handleMenuLaporan(ActionEvent event) {
+    loadPage("LaporanPage");
+    setActiveMenu(btnMenuLaporan);
+}
 
     private void showInfo(String menu) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
