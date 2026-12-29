@@ -295,6 +295,49 @@ public class LaporanController {
         dialog.getDialogPane().setContent(grid);
         dialog.showAndWait();
     }
+    
+        private void showDetailModal(RiwayatRekapRow item) {
+        Dialog<Void> dialog = new Dialog<>();
+        dialog.setTitle("Detail Riwayat - " + item.getId());
+        dialog.setHeaderText(item.getJudul() + " (" + item.getRuangan() + ")");
+        dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+
+        GridPane grid = new GridPane();
+        grid.setHgap(16);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(20, 24, 12, 24));
+
+        int r = 0;
+        grid.addRow(r++, new Label("ID:"), new Label(item.getId()));
+        grid.addRow(r++, new Label("Kategori Aset:"), new Label(item.getKategori()));
+        grid.addRow(r++, new Label("Urgensi / Status:"), new Label(item.getUrgensi() + " / " + item.getStatus()));
+        grid.addRow(r++, new Label("Terakhir Update:"), new Label(item.getTanggalUpdate()));
+
+        TextArea taHasil = new TextArea(item.getHasilPemeriksaan());
+        taHasil.setEditable(false);
+        taHasil.setWrapText(true);
+        taHasil.setPrefRowCount(2);
+        taHasil.setPrefWidth(340);
+        grid.addRow(r++, new Label("Hasil Pemeriksaan:"), taHasil);
+
+        TextArea taTindakan = new TextArea(item.getTindakan());
+        taTindakan.setEditable(false);
+        taTindakan.setWrapText(true);
+        taTindakan.setPrefRowCount(2);
+        taTindakan.setPrefWidth(340);
+        grid.addRow(r++, new Label("Tindakan:"), taTindakan);
+
+        TextArea taRiwayat = new TextArea(item.getRiwayat());
+        taRiwayat.setEditable(false);
+        taRiwayat.setWrapText(true);
+        taRiwayat.setPrefRowCount(4);
+        taRiwayat.setPrefWidth(340);
+        grid.addRow(r++, new Label("Log Riwayat:"), taRiwayat);
+
+        dialog.getDialogPane().setContent(grid);
+        dialog.showAndWait();
+    }
+
 
     public static class AsetRekapRow {
         private final String id, nama, kategori, ruangan, kondisi, status;
