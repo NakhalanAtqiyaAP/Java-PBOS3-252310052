@@ -214,7 +214,27 @@ public class LaporanController {
         });
     }
 
-    private void setupRowClick() {
+   private void setupRowClick() {
+        tblRekapAset.setRowFactory(tv -> {
+            TableRow<AsetRekapRow> row = new TableRow<>();
+            row.setOnMouseClicked(event -> {
+                if (!row.isEmpty() && event.getClickCount() == 2) {
+                    showDetailModal(row.getItem());
+                }
+            });
+            return row;
+        });
+
+        tblRekapRuangan.setRowFactory(tv -> {
+            TableRow<RuanganRekapRow> row = new TableRow<>();
+            row.setOnMouseClicked(event -> {
+                if (!row.isEmpty() && event.getClickCount() == 2) {
+                    showDetailModal(row.getItem());
+                }
+            });
+            return row;
+        });
+
         tblRekapRiwayat.setRowFactory(tv -> {
             TableRow<RiwayatRekapRow> row = new TableRow<>();
             row.setOnMouseClicked(event -> {
@@ -226,10 +246,10 @@ public class LaporanController {
         });
     }
 
-    private void showDetailModal(RiwayatRekapRow item) {
+    private void showDetailModal(AsetRekapRow item) {
         Dialog<Void> dialog = new Dialog<>();
-        dialog.setTitle("Detail Riwayat - " + item.getId());
-        dialog.setHeaderText(item.getJudul() + " (" + item.getRuangan() + ")");
+        dialog.setTitle("Detail Aset - " + item.getId());
+        dialog.setHeaderText(item.getNama());
         dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
 
         GridPane grid = new GridPane();
@@ -238,31 +258,39 @@ public class LaporanController {
         grid.setPadding(new Insets(20, 24, 12, 24));
 
         int r = 0;
-        grid.addRow(r++, new Label("ID:"), new Label(item.getId()));
-        grid.addRow(r++, new Label("Kategori Aset:"), new Label(item.getKategori()));
-        grid.addRow(r++, new Label("Urgensi / Status:"), new Label(item.getUrgensi() + " / " + item.getStatus()));
-        grid.addRow(r++, new Label("Terakhir Update:"), new Label(item.getTanggalUpdate()));
+        grid.addRow(r++, new Label("ID Aset:"), new Label(item.getId()));
+        grid.addRow(r++, new Label("Nama Aset:"), new Label(item.getNama()));
+        grid.addRow(r++, new Label("Kategori:"), new Label(item.getKategori()));
+        grid.addRow(r++, new Label("Ruangan:"), new Label(item.getRuangan()));
+        grid.addRow(r++, new Label("Kondisi:"), new Label(item.getKondisi()));
+        grid.addRow(r++, new Label("Status:"), new Label(item.getStatus()));
 
-        TextArea taHasil = new TextArea(item.getHasilPemeriksaan());
-        taHasil.setEditable(false);
-        taHasil.setWrapText(true);
-        taHasil.setPrefRowCount(2);
-        taHasil.setPrefWidth(340);
-        grid.addRow(r++, new Label("Hasil Pemeriksaan:"), taHasil);
+        dialog.getDialogPane().setContent(grid);
+        dialog.showAndWait();
+    }
 
-        TextArea taTindakan = new TextArea(item.getTindakan());
-        taTindakan.setEditable(false);
-        taTindakan.setWrapText(true);
-        taTindakan.setPrefRowCount(2);
-        taTindakan.setPrefWidth(340);
-        grid.addRow(r++, new Label("Tindakan:"), taTindakan);
+    private void showDetailModal(RuanganRekapRow item) {
+        Dialog<Void> dialog = new Dialog<>();
+        dialog.setTitle("Detail Ruangan - " + item.getId());
+        dialog.setHeaderText(item.getNama());
+        dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
 
-        TextArea taRiwayat = new TextArea(item.getRiwayat());
-        taRiwayat.setEditable(false);
-        taRiwayat.setWrapText(true);
-        taRiwayat.setPrefRowCount(4);
-        taRiwayat.setPrefWidth(340);
-        grid.addRow(r++, new Label("Log Riwayat:"), taRiwayat);
+        GridPane grid = new GridPane();
+        grid.setHgap(16);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(20, 24, 12, 24));
+
+        int r = 0;
+        grid.addRow(r++, new Label("ID Ruangan:"), new Label(item.getId()));
+        grid.addRow(r++, new Label("Nama Ruangan:"), new Label(item.getNama()));
+        grid.addRow(r++, new Label("Lokasi:"), new Label(item.getLokasi()));
+        grid.addRow(r++, new Label("Fungsi:"), new Label(item.getFungsi()));
+
+        Label lblAset = new Label(item.getPersebaranAset());
+        lblAset.setWrapText(true);
+        lblAset.setMaxWidth(280);
+        grid.addRow(r++, new Label("Persebaran Aset:"), lblAset);
+        grid.addRow(r++, new Label("Status:"), new Label(item.getStatus()));
 
         dialog.getDialogPane().setContent(grid);
         dialog.showAndWait();
