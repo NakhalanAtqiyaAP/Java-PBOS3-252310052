@@ -17,7 +17,6 @@ public class SidebarController {
 
     @FXML private StackPane contentArea;
     @FXML private Button btnMenuDashboard;
-    @FXML private Button btnMenuResiko;
     @FXML private Button btnMenuAsset;
     @FXML private Button btnMenuRuangan;
     @FXML private Button btnMenuKelolaPengajuan;
@@ -45,7 +44,6 @@ public class SidebarController {
     }
 
     private void roleAcsess(String role) {
-        visibilitySet(btnMenuResiko, false);
         visibilitySet(btnMenuAsset, false);
         visibilitySet(btnMenuRuangan, false);
         visibilitySet(btnMenuKelolaPengajuan, false);
@@ -55,7 +53,6 @@ public class SidebarController {
 
         switch (role) {
             case "Administrator":
-                visibilitySet(btnMenuResiko, true);
                 visibilitySet(btnMenuAsset, true);
                 visibilitySet(btnMenuRuangan, true);
                 visibilitySet(btnMenuPengguna, true);
@@ -86,7 +83,7 @@ public class SidebarController {
 
     private void setActiveMenu(Button activeButton) {
         Button[] allButtons = {
-            btnMenuDashboard, btnMenuResiko,
+            btnMenuDashboard,
             btnMenuAsset, btnMenuRuangan, btnMenuKelolaPengajuan,
             btnMenuPengajuan, btnMenuPengguna, btnMenuLaporan
         };
@@ -117,12 +114,6 @@ public class SidebarController {
     void handleMenuKelolaPengajuan(ActionEvent event) {
         loadPage("KelolaPengajuanPage");
         setActiveMenu(btnMenuKelolaPengajuan);
-    }
-
-    @FXML
-    void handleMenuResiko(ActionEvent event) {
-        setActiveMenu(btnMenuResiko);
-        showInfo("Persiapan Resiko");
     }
 
     @FXML
