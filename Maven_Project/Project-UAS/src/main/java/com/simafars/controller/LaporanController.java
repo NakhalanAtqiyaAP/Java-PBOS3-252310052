@@ -219,17 +219,15 @@ public class LaporanController {
             TableRow<RiwayatRekapRow> row = new TableRow<>();
             row.setOnMouseClicked(event -> {
                 if (!row.isEmpty() && event.getClickCount() == 2) {
-                    showRiwayatDetail(row.getItem());
+                    showDetailModal(row.getItem());
                 }
             });
             return row;
         });
     }
 
-    private void showRiwayatDetail(RiwayatRekapRow item) {
+    private void showDetailModal(RiwayatRekapRow item) {
         Dialog<Void> dialog = new Dialog<>();
-        dialog.initOwner(tblRekapRiwayat.getScene().getWindow());
-        dialog.initModality(Modality.WINDOW_MODAL);
         dialog.setTitle("Detail Riwayat - " + item.getId());
         dialog.setHeaderText(item.getJudul() + " (" + item.getRuangan() + ")");
         dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
