@@ -36,14 +36,7 @@
                   <Font name="System Bold" size="13.0" />
                </font>
             </Button>
-            <Button fx:id="btnMenuResiko" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
-                    onAction="#handleMenuResiko" prefHeight="40.0"
-                    style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
-                    text="Persiapan Resiko" textFill="WHITE" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="13.0" />
-               </font>
-            </Button>
+   
             <Button fx:id="btnMenuAsset" maxWidth="1.7976931348623157E308" mnemonicParsing="false"
                     onAction="#handleMenuAsset" prefHeight="40.0"
                     style="-fx-background-color: #0e7490; -fx-background-radius: 6px;"
