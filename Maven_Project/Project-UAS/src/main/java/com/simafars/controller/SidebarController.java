@@ -67,6 +67,7 @@ public class SidebarController {
                 visibilitySet(btnMenuRuangan, true);
                 visibilitySet(btnMenuAsset, true);
                 visibilitySet(btnMenuKelolaPengajuan, true);
+                visibilitySet(btnMenuLaporan, true);
                 break;
             case "Manajemen":
                 visibilitySet(btnMenuLaporan, true);
