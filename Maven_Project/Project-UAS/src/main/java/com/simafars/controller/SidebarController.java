@@ -1,19 +1,19 @@
 package com.simafars.controller;
 
 import com.simafars.MainApp;
+import com.simafars.auth.AccessControl;
 import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
 
 public class SidebarController {
 
     public static String currentUsername = "admin";
-    public static String currentRole = "Admin";
+    public static String currentRole = "ADMIN";
 
     @FXML private StackPane contentArea;
     @FXML private Button btnMenuDashboard;
@@ -26,7 +26,7 @@ public class SidebarController {
 
     @FXML
     public void initialize() {
-        roleAcsess(currentRole);
+        applyRoleAccess(currentRole);
         loadPage("DashboardPage");
         setActiveMenu(btnMenuDashboard);
     }
@@ -43,38 +43,14 @@ public class SidebarController {
         }
     }
 
-    private void roleAcsess(String role) {
-        visibilitySet(btnMenuAsset, false);
-        visibilitySet(btnMenuRuangan, false);
-        visibilitySet(btnMenuKelolaPengajuan, false);
-        visibilitySet(btnMenuPengajuan, false);
-        visibilitySet(btnMenuPengguna, false);
-        visibilitySet(btnMenuLaporan, false);
-
-        switch (role) {
-            case "Administrator":
-                visibilitySet(btnMenuAsset, true);
-                visibilitySet(btnMenuRuangan, true);
-                visibilitySet(btnMenuPengguna, true);
-                visibilitySet(btnMenuLaporan, true);
-                break;
-            case "StaffRS":
-                visibilitySet(btnMenuRuangan, true);
-                visibilitySet(btnMenuAsset, true);
-                visibilitySet(btnMenuPengajuan, true);
-                break;
-            case "Teknisi":
-                visibilitySet(btnMenuRuangan, true);
-                visibilitySet(btnMenuAsset, true);
-                visibilitySet(btnMenuKelolaPengajuan, true);
-                visibilitySet(btnMenuLaporan, true);
-                break;
-            case "Manajemen":
-                visibilitySet(btnMenuLaporan, true);
-                visibilitySet(btnMenuRuangan, true);
-                visibilitySet(btnMenuAsset, true);
-                break;
-        }
+    private void applyRoleAccess(String role) {
+        visibilitySet(btnMenuDashboard, AccessControl.canViewDashboard(role));
+        visibilitySet(btnMenuAsset, AccessControl.canViewAsset(role));
+        visibilitySet(btnMenuRuangan, AccessControl.canViewRuangan(role));
+        visibilitySet(btnMenuPengajuan, AccessControl.canViewPengajuan(role));
+        visibilitySet(btnMenuKelolaPengajuan, AccessControl.canViewKelolaPengajuan(role));
+        visibilitySet(btnMenuPengguna, AccessControl.canViewPengguna(role));
+        visibilitySet(btnMenuLaporan, AccessControl.canViewLaporan(role));
     }
 
     private void visibilitySet(Button btn, boolean show) {
@@ -111,7 +87,7 @@ public class SidebarController {
         setActiveMenu(btnMenuPengajuan);
     }
 
-      @FXML
+    @FXML
     void handleMenuKelolaPengajuan(ActionEvent event) {
         loadPage("KelolaPengajuanPage");
         setActiveMenu(btnMenuKelolaPengajuan);
@@ -135,17 +111,9 @@ public class SidebarController {
         setActiveMenu(btnMenuPengguna);
     }
 
-@FXML
-void handleMenuLaporan(ActionEvent event) {
-    loadPage("LaporanPage");
-    setActiveMenu(btnMenuLaporan);
-}
-
-    private void showInfo(String menu) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Menu " + menu);
-        alert.setHeaderText(menu);
-        alert.setContentText("Halaman " + menu + " akan dimuat ke contentArea di tahap berikutnya.");
-        alert.showAndWait();
+    @FXML
+    void handleMenuLaporan(ActionEvent event) {
+        loadPage("LaporanPage");
+        setActiveMenu(btnMenuLaporan);
     }
 }
