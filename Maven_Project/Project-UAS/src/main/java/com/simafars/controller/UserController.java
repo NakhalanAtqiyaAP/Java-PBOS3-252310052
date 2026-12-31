@@ -44,9 +44,10 @@ public class UserController {
     private final ObservableList<UserRow> masterData = FXCollections.observableArrayList();
     private FilteredList<UserRow> filteredData;
 
-    private final ObservableList<String> listUsername = FXCollections.observableArrayList(
-        "Udin", "Mamat", "Budi", "Dudan", "Asep"
-    );
+    // data untuk dropdown
+    // private final ObservableList<String> listUsername = FXCollections.observableArrayList(
+    //     "Udin", "Mamat", "Budi", "Dudan", "Asep"
+    // );
     private final ObservableList<String> listRole = FXCollections.observableArrayList(
         "Administrator", "Teknisi", "Manajemen", "Staff Rumah Sakit"
     );
@@ -55,6 +56,7 @@ public class UserController {
     public void initialize() {
         lblUserInfo.setText(SidebarController.currentUsername + " - " + SidebarController.currentRole);
 
+        //cek role user untuk akses menampilkan tombol 
         boolean isAdmin = "Administrator".equals(SidebarController.currentRole);
         btnAddUser.setVisible(isAdmin);
         btnAddUser.setManaged(isAdmin);
@@ -65,6 +67,7 @@ public class UserController {
         setupFilter();
         setupRowClick();
 
+        //action column hanya ditampilkan untuk admin
         if (isAdmin) {
             setupActionColumn();
         }
@@ -77,6 +80,7 @@ public class UserController {
         colStatus.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getStatus()));
     }
 
+    // stup untuk menampilkan modal detail
     private void setupRowClick() {
     tblUser.setRowFactory(tv -> {
         TableRow<UserRow> row = new TableRow<>();
