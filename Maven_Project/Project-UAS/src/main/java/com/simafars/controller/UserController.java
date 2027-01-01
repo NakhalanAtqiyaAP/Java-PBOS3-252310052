@@ -73,6 +73,7 @@ public class UserController {
         }
     }
 
+    // Render nilai kolom tabel
     private void setupColumn() {
         colId.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getId()));
         colUsername.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getUsername()));
@@ -92,7 +93,7 @@ public class UserController {
         return row;
     });
 }
-
+    // Load data dummy 
     private void loadData() {
         masterData.addAll(
             new UserRow("A001", "Udin", "Administrator", "Aktif"),
@@ -104,22 +105,27 @@ public class UserController {
     }
 
     private void setupFilter() {
+        //nilai awal di isi semua role, lalu di isi list role yang ada di listRole
         cbRole.getItems().add("Semua Role");
         cbRole.getItems().addAll(listRole);
         cbRole.setValue("Semua Role");
 
-
+        //filter awal untuk menampilkan semua data
         filteredData = new FilteredList<>(masterData, p -> true);
         tblUser.setItems(filteredData);
 
+        //mengganti filter saat user mengetik di txtSearch atau memilih role di cbRole
         txtSearch.textProperty().addListener((obs, oldVal, newVal) -> useFilter());
         cbRole.valueProperty().addListener((obs, oldVal, newVal) -> useFilter());
     }
 
+    //fungsi untuk memfilter data berdasarkan keyword dan role yang dipilih
     private void useFilter() {
+        //mengambil keyword dari txtSearch dan role dari cbRole
         String keyword = txtSearch.getText() == null ? "" : txtSearch.getText().trim().toLowerCase();
         String Role = cbRole.getValue();
 
+        //menyaring data berdasarkan search dan dropbox
         filteredData.setPredicate(User -> {
             boolean matchSearch = keyword.isEmpty()
                 || User.getId().toLowerCase().contains(keyword)
@@ -152,6 +158,7 @@ public class UserController {
 }
 
     private void setupActionColumn() {
+        // menambahkan tombol edit dan toggle status di kolom aksi
         colAksi.setCellFactory(param -> new TableCell<>() {
             private final Button btnEdit = new Button("Edit");
             private final Button btnToggle = new Button();
@@ -164,20 +171,28 @@ public class UserController {
                     "-fx-background-radius: 5px; -fx-cursor: hand; -fx-font-size: 11px;"
                 );
 
+                
                 btnEdit.setOnAction(event -> {
+                    // Mendapatkan baris data yang sesuai dengan tombol yang diklik
                     UserRow row = getTableView().getItems().get(getIndex());
+                    // Membuka form edit dengan data yang ada
                     openFormUser(row);
                 });
 
                 btnToggle.setOnAction(event -> {
+                    // Mendapatkan baris data yang sesuai dengan tombol yang diklik
                     UserRow row = getTableView().getItems().get(getIndex());
+                    // Toggle status antara "Aktif" dan "Nonaktif"
                     boolean sedangAktif = "Aktif".equalsIgnoreCase(row.getStatus());
+                    // Mengubah status
                     row.setStatus(sedangAktif ? "Nonaktif" : "Aktif");
+                    // Refresh tabel untuk memperbarui tampilan
                     tblUser.refresh();
                 });
             }
-
+            
             @Override
+            //update tampilan tombol berdasarkan status user
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
                 if (empty) {
