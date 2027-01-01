@@ -192,7 +192,6 @@ public class UserController {
             }
             
             @Override
-            //update tampilan tombol berdasarkan status user
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
                 if (empty) {
@@ -218,8 +217,10 @@ public class UserController {
         });
     }
 
+
     @FXML
     void handleAddUser(ActionEvent event) {
+        // Membuka form untuk menambahkan user baru -> parameter null menandakan untuk menabahkan user baru
         openFormUser(null);
     }
 
