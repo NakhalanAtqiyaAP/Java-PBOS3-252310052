@@ -225,12 +225,14 @@ public class UserController {
     }
 
     private void openFormUser(UserRow existing) {
+        // Menentukan apakah ini adalah edit atau tambah baru
         boolean isEdit = existing != null;
 
         Dialog<UserRow> dialog = new Dialog<>();
         dialog.setTitle(isEdit ? "Edit Data User" : "Tambah User Baru");
         dialog.setHeaderText(isEdit ? "Perbarui informasi User " + existing.getId() : "Masukkan detail User baru");
 
+        // Membuat tombol Simpan dan Cancel
         ButtonType btnSimpanType = new ButtonType("Simpan", ButtonBar.ButtonData.OK_DONE);
         dialog.getDialogPane().getButtonTypes().addAll(btnSimpanType, ButtonType.CANCEL);
 
@@ -240,9 +242,11 @@ public class UserController {
         grid.setPadding(new Insets(20, 20, 10, 20));
 
         TextField tfId = new TextField(isEdit ? existing.getId() : generateNextId());
+        // Jika sedang edit, ID tidak bisa diubah
         tfId.setDisable(isEdit);
         TextField tfUsername = new TextField(isEdit ? existing.getUsername() : "");
         ComboBox<String> formRole = new ComboBox<>(listRole);
+        //
         formRole.setValue(isEdit ? existing.getRole() : listRole.get(0));
 
         grid.addRow(0, new Label("ID User:"), tfId);
@@ -251,13 +255,16 @@ public class UserController {
 
         dialog.getDialogPane().setContent(grid);
 
+        // Mengatur konversi hasil dialog menjadi objek UserRow
         dialog.setResultConverter(btn -> {
             if (btn == btnSimpanType) {
+                //jika username kosong makan muncul alert dan mengembalikan null, jika terisi maka membuat objek baru
                 if (tfUsername.getText().trim().isEmpty()) {
                     Alert alert = new Alert(Alert.AlertType.WARNING, "Nama User tidak boleh kosong!");
                     alert.showAndWait();
                     return null;
                 }
+                // Jika sedang edit, status tetap sama, jika tambah baru, status default adalah "Aktif"
                 return new UserRow(
                     tfId.getText().trim(),
                     tfUsername.getText().trim(),
@@ -267,7 +274,7 @@ public class UserController {
             }
             return null;
         });
-
+        //mengecek hasil data, melakukan pembaruan pada data lama dengan databaru atau menambahkan data baru
         Optional<UserRow> hasil = dialog.showAndWait();
         hasil.ifPresent(row -> {
             if (isEdit) {
