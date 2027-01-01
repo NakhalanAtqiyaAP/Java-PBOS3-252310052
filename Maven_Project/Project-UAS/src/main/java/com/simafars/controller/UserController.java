@@ -2,6 +2,8 @@ package com.simafars.controller;
 
 import java.util.Optional;
 
+import com.simafars.auth.AccessControl;
+
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -57,7 +59,7 @@ public class UserController {
         lblUserInfo.setText(SidebarController.currentUsername + " - " + SidebarController.currentRole);
 
         //cek role user untuk akses menampilkan tombol 
-        boolean isAdmin = "Administrator".equals(SidebarController.currentRole);
+        boolean isAdmin = AccessControl.canViewPengguna(SidebarController.currentRole);
         btnAddUser.setVisible(isAdmin);
         btnAddUser.setManaged(isAdmin);
         colAksi.setVisible(isAdmin);
